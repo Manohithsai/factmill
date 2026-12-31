@@ -1,0 +1,70 @@
+{
+ "total_s": 203.013,
+ "beats": [
+  {
+   "name": "intro",
+   "start": 0.0,
+   "narration": "This is Factmill. A topic goes in, and checked facts come out. It was built for the ADIIVA take-home on verified fun facts at scale."
+  },
+  {
+   "name": "pipeline",
+   "start": 3.675,
+   "narration": "The pipeline starts from evidence. A topic is resolved to a Wikipedia article and its Wikidata claims, and a model may only write facts from those passages."
+  },
+  {
+   "name": "generate",
+   "start": 14.787,
+   "narration": "Here is a real run on octopus. The model writes candidates, six free checks run first, and only survivors reach the judge, which has to quote the span that supports the fact."
+  },
+  {
+   "name": "rejects",
+   "start": 21.536,
+   "narration": "Every rejection is here with its reason. A fact is kept only if all seven checks pass."
+  },
+  {
+   "name": "fetch",
+   "start": 41.979,
+   "narration": "Now the catalogue. A fetch returns the best facts for this reader, and every response carries the tide header the brief asks for."
+  },
+  {
+   "name": "norepeat",
+   "start": 60.701,
+   "narration": "Ask again as the same reader and the same facts are never served twice."
+  },
+  {
+   "name": "otherreader",
+   "start": 78.439,
+   "narration": "A different reader gets them, because the history is per reader."
+  },
+  {
+   "name": "typo",
+   "start": 96.446,
+   "narration": "Matching copes with how people actually type: a misspelling finds octopus, a plural finds the singular, and an everyday name finds the article."
+  },
+  {
+   "name": "miss",
+   "start": 114.175,
+   "narration": "A topic with no facts answers immediately and queues generation. Nobody waits for a model in the fetch path."
+  },
+  {
+   "name": "stats",
+   "start": 136.99,
+   "narration": "The catalogue counters: topics, aliases, live facts, retractions, readers and the epoch that makes a takedown land everywhere."
+  },
+  {
+   "name": "designnote",
+   "start": 157.855,
+   "narration": "The design note is three pages: the two diagrams, the checks, the scale arithmetic, and a section called Ballast and Drift."
+  },
+  {
+   "name": "benchmark",
+   "start": 182.082,
+   "narration": "Four models on the same topics with the same judge. gpt-oss-20b is the pick: nearly the best conversion at a fifth of the cost."
+  },
+  {
+   "name": "end",
+   "start": 192.0,
+   "narration": "The repository, the measured evaluation, the benchmark and the three page design note are all in the submission."
+  }
+ ]
+}

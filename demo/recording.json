@@ -1,0 +1,752 @@
+{
+ "frames": [
+  {
+   "t": 6.499,
+   "file": "00000.png"
+  },
+  {
+   "t": 6.849,
+   "file": "00001.png"
+  },
+  {
+   "t": 7.178,
+   "file": "00002.png"
+  },
+  {
+   "t": 7.514,
+   "file": "00003.png"
+  },
+  {
+   "t": 7.846,
+   "file": "00004.png"
+  },
+  {
+   "t": 8.179,
+   "file": "00005.png"
+  },
+  {
+   "t": 8.514,
+   "file": "00006.png"
+  },
+  {
+   "t": 8.846,
+   "file": "00007.png"
+  },
+  {
+   "t": 9.178,
+   "file": "00008.png"
+  },
+  {
+   "t": 9.515,
+   "file": "00009.png"
+  },
+  {
+   "t": 9.846,
+   "file": "00010.png"
+  },
+  {
+   "t": 10.179,
+   "file": "00011.png"
+  },
+  {
+   "t": 10.515,
+   "file": "00012.png"
+  },
+  {
+   "t": 10.845,
+   "file": "00013.png"
+  },
+  {
+   "t": 11.179,
+   "file": "00014.png"
+  },
+  {
+   "t": 11.517,
+   "file": "00015.png"
+  },
+  {
+   "t": 11.847,
+   "file": "00016.png"
+  },
+  {
+   "t": 12.181,
+   "file": "00017.png"
+  },
+  {
+   "t": 13.402,
+   "file": "00018.png"
+  },
+  {
+   "t": 13.747,
+   "file": "00019.png"
+  },
+  {
+   "t": 14.08,
+   "file": "00020.png"
+  },
+  {
+   "t": 14.412,
+   "file": "00021.png"
+  },
+  {
+   "t": 14.747,
+   "file": "00022.png"
+  },
+  {
+   "t": 15.079,
+   "file": "00023.png"
+  },
+  {
+   "t": 15.413,
+   "file": "00024.png"
+  },
+  {
+   "t": 15.746,
+   "file": "00025.png"
+  },
+  {
+   "t": 16.079,
+   "file": "00026.png"
+  },
+  {
+   "t": 16.413,
+   "file": "00027.png"
+  },
+  {
+   "t": 16.746,
+   "file": "00028.png"
+  },
+  {
+   "t": 17.08,
+   "file": "00029.png"
+  },
+  {
+   "t": 17.412,
+   "file": "00030.png"
+  },
+  {
+   "t": 17.747,
+   "file": "00031.png"
+  },
+  {
+   "t": 18.079,
+   "file": "00032.png"
+  },
+  {
+   "t": 18.412,
+   "file": "00033.png"
+  },
+  {
+   "t": 18.75,
+   "file": "00034.png"
+  },
+  {
+   "t": 19.078,
+   "file": "00035.png"
+  },
+  {
+   "t": 19.412,
+   "file": "00036.png"
+  },
+  {
+   "t": 19.751,
+   "file": "00037.png"
+  },
+  {
+   "t": 20.084,
+   "file": "00038.png"
+  },
+  {
+   "t": 20.412,
+   "file": "00039.png"
+  },
+  {
+   "t": 20.748,
+   "file": "00040.png"
+  },
+  {
+   "t": 21.079,
+   "file": "00041.png"
+  },
+  {
+   "t": 21.417,
+   "file": "00042.png"
+  },
+  {
+   "t": 21.748,
+   "file": "00043.png"
+  },
+  {
+   "t": 22.08,
+   "file": "00044.png"
+  },
+  {
+   "t": 22.412,
+   "file": "00045.png"
+  },
+  {
+   "t": 22.746,
+   "file": "00046.png"
+  },
+  {
+   "t": 23.082,
+   "file": "00047.png"
+  },
+  {
+   "t": 23.415,
+   "file": "00048.png"
+  },
+  {
+   "t": 23.746,
+   "file": "00049.png"
+  },
+  {
+   "t": 24.08,
+   "file": "00050.png"
+  },
+  {
+   "t": 24.413,
+   "file": "00051.png"
+  },
+  {
+   "t": 24.747,
+   "file": "00052.png"
+  },
+  {
+   "t": 26.051,
+   "file": "00053.png"
+  },
+  {
+   "t": 26.422,
+   "file": "00054.png"
+  },
+  {
+   "t": 26.789,
+   "file": "00055.png"
+  },
+  {
+   "t": 27.155,
+   "file": "00056.png"
+  },
+  {
+   "t": 27.521,
+   "file": "00057.png"
+  },
+  {
+   "t": 27.888,
+   "file": "00058.png"
+  },
+  {
+   "t": 28.253,
+   "file": "00059.png"
+  },
+  {
+   "t": 28.621,
+   "file": "00060.png"
+  },
+  {
+   "t": 28.987,
+   "file": "00061.png"
+  },
+  {
+   "t": 29.355,
+   "file": "00062.png"
+  },
+  {
+   "t": 29.721,
+   "file": "00063.png"
+  },
+  {
+   "t": 30.088,
+   "file": "00064.png"
+  },
+  {
+   "t": 30.462,
+   "file": "00065.png"
+  },
+  {
+   "t": 30.818,
+   "file": "00066.png"
+  },
+  {
+   "t": 32.147,
+   "file": "00067.png"
+  },
+  {
+   "t": 32.495,
+   "file": "00068.png"
+  },
+  {
+   "t": 32.845,
+   "file": "00069.png"
+  },
+  {
+   "t": 33.195,
+   "file": "00070.png"
+  },
+  {
+   "t": 33.543,
+   "file": "00071.png"
+  },
+  {
+   "t": 33.893,
+   "file": "00072.png"
+  },
+  {
+   "t": 34.245,
+   "file": "00073.png"
+  },
+  {
+   "t": 34.594,
+   "file": "00074.png"
+  },
+  {
+   "t": 34.945,
+   "file": "00075.png"
+  },
+  {
+   "t": 35.295,
+   "file": "00076.png"
+  },
+  {
+   "t": 35.644,
+   "file": "00077.png"
+  },
+  {
+   "t": 35.994,
+   "file": "00078.png"
+  },
+  {
+   "t": 37.317,
+   "file": "00079.png"
+  },
+  {
+   "t": 37.67,
+   "file": "00080.png"
+  },
+  {
+   "t": 38.036,
+   "file": "00081.png"
+  },
+  {
+   "t": 38.403,
+   "file": "00082.png"
+  },
+  {
+   "t": 38.77,
+   "file": "00083.png"
+  },
+  {
+   "t": 39.135,
+   "file": "00084.png"
+  },
+  {
+   "t": 39.485,
+   "file": "00085.png"
+  },
+  {
+   "t": 39.853,
+   "file": "00086.png"
+  },
+  {
+   "t": 40.218,
+   "file": "00087.png"
+  },
+  {
+   "t": 40.602,
+   "file": "00088.png"
+  },
+  {
+   "t": 40.97,
+   "file": "00089.png"
+  },
+  {
+   "t": 42.337,
+   "file": "00090.png"
+  },
+  {
+   "t": 42.7,
+   "file": "00091.png"
+  },
+  {
+   "t": 43.048,
+   "file": "00092.png"
+  },
+  {
+   "t": 43.396,
+   "file": "00093.png"
+  },
+  {
+   "t": 43.747,
+   "file": "00094.png"
+  },
+  {
+   "t": 44.097,
+   "file": "00095.png"
+  },
+  {
+   "t": 44.448,
+   "file": "00096.png"
+  },
+  {
+   "t": 44.8,
+   "file": "00097.png"
+  },
+  {
+   "t": 45.146,
+   "file": "00098.png"
+  },
+  {
+   "t": 45.496,
+   "file": "00099.png"
+  },
+  {
+   "t": 45.849,
+   "file": "00100.png"
+  },
+  {
+   "t": 46.196,
+   "file": "00101.png"
+  },
+  {
+   "t": 47.517,
+   "file": "00102.png"
+  },
+  {
+   "t": 47.862,
+   "file": "00103.png"
+  },
+  {
+   "t": 48.211,
+   "file": "00104.png"
+  },
+  {
+   "t": 48.561,
+   "file": "00105.png"
+  },
+  {
+   "t": 48.909,
+   "file": "00106.png"
+  },
+  {
+   "t": 49.261,
+   "file": "00107.png"
+  },
+  {
+   "t": 49.612,
+   "file": "00108.png"
+  },
+  {
+   "t": 49.959,
+   "file": "00109.png"
+  },
+  {
+   "t": 50.311,
+   "file": "00110.png"
+  },
+  {
+   "t": 50.66,
+   "file": "00111.png"
+  },
+  {
+   "t": 51.011,
+   "file": "00112.png"
+  },
+  {
+   "t": 51.359,
+   "file": "00113.png"
+  },
+  {
+   "t": 54.249,
+   "file": "00114.png"
+  },
+  {
+   "t": 54.575,
+   "file": "00115.png"
+  },
+  {
+   "t": 54.899,
+   "file": "00116.png"
+  },
+  {
+   "t": 55.225,
+   "file": "00117.png"
+  },
+  {
+   "t": 55.548,
+   "file": "00118.png"
+  },
+  {
+   "t": 55.882,
+   "file": "00119.png"
+  },
+  {
+   "t": 56.209,
+   "file": "00120.png"
+  },
+  {
+   "t": 56.531,
+   "file": "00121.png"
+  },
+  {
+   "t": 56.858,
+   "file": "00122.png"
+  },
+  {
+   "t": 57.181,
+   "file": "00123.png"
+  },
+  {
+   "t": 57.508,
+   "file": "00124.png"
+  },
+  {
+   "t": 57.836,
+   "file": "00125.png"
+  },
+  {
+   "t": 58.16,
+   "file": "00126.png"
+  },
+  {
+   "t": 60.959,
+   "file": "00127.png"
+  },
+  {
+   "t": 61.327,
+   "file": "00128.png"
+  },
+  {
+   "t": 61.684,
+   "file": "00129.png"
+  },
+  {
+   "t": 62.036,
+   "file": "00130.png"
+  },
+  {
+   "t": 62.4,
+   "file": "00131.png"
+  },
+  {
+   "t": 62.752,
+   "file": "00132.png"
+  },
+  {
+   "t": 63.109,
+   "file": "00133.png"
+  },
+  {
+   "t": 63.461,
+   "file": "00134.png"
+  },
+  {
+   "t": 63.816,
+   "file": "00135.png"
+  },
+  {
+   "t": 64.168,
+   "file": "00136.png"
+  },
+  {
+   "t": 64.519,
+   "file": "00137.png"
+  },
+  {
+   "t": 64.871,
+   "file": "00138.png"
+  },
+  {
+   "t": 65.228,
+   "file": "00139.png"
+  },
+  {
+   "t": 65.587,
+   "file": "00140.png"
+  },
+  {
+   "t": 68.408,
+   "file": "00141.png"
+  },
+  {
+   "t": 68.739,
+   "file": "00142.png"
+  },
+  {
+   "t": 69.066,
+   "file": "00143.png"
+  },
+  {
+   "t": 69.394,
+   "file": "00144.png"
+  },
+  {
+   "t": 69.726,
+   "file": "00145.png"
+  },
+  {
+   "t": 70.053,
+   "file": "00146.png"
+  },
+  {
+   "t": 70.38,
+   "file": "00147.png"
+  },
+  {
+   "t": 70.71,
+   "file": "00148.png"
+  },
+  {
+   "t": 71.038,
+   "file": "00149.png"
+  },
+  {
+   "t": 71.37,
+   "file": "00150.png"
+  },
+  {
+   "t": 71.697,
+   "file": "00151.png"
+  },
+  {
+   "t": 72.028,
+   "file": "00152.png"
+  },
+  {
+   "t": 72.36,
+   "file": "00153.png"
+  },
+  {
+   "t": 72.687,
+   "file": "00154.png"
+  },
+  {
+   "t": 73.013,
+   "file": "00155.png"
+  },
+  {
+   "t": 74.007,
+   "file": "00156.png"
+  },
+  {
+   "t": 74.344,
+   "file": "00157.png"
+  },
+  {
+   "t": 74.677,
+   "file": "00158.png"
+  },
+  {
+   "t": 75.009,
+   "file": "00159.png"
+  },
+  {
+   "t": 75.347,
+   "file": "00160.png"
+  },
+  {
+   "t": 75.677,
+   "file": "00161.png"
+  },
+  {
+   "t": 76.01,
+   "file": "00162.png"
+  },
+  {
+   "t": 76.347,
+   "file": "00163.png"
+  },
+  {
+   "t": 76.677,
+   "file": "00164.png"
+  },
+  {
+   "t": 77.01,
+   "file": "00165.png"
+  },
+  {
+   "t": 77.345,
+   "file": "00166.png"
+  }
+ ],
+ "beats": [
+  {
+   "name": "intro",
+   "narration": "This is Factmill. A topic goes in, and checked facts come out. It was built for the ADIIVA take-home on verified fun facts at scale.",
+   "start": 5.828,
+   "end": 9.178
+  },
+  {
+   "name": "pipeline",
+   "narration": "The pipeline starts from evidence. A topic is resolved to a Wikipedia article and its Wikidata claims, and a model may only write facts from those passages.",
+   "start": 9.178,
+   "end": 12.517
+  },
+  {
+   "name": "generate",
+   "narration": "Here is a real run on octopus. The model writes candidates, six free checks run first, and only survivors reach the judge, which has to quote the span that supports the fact.",
+   "start": 12.517,
+   "end": 20.081
+  },
+  {
+   "name": "rejects",
+   "narration": "Every rejection is here with its reason. A fact is kept only if all seven checks pass.",
+   "start": 20.081,
+   "end": 25.079
+  },
+  {
+   "name": "fetch",
+   "narration": "Now the catalogue. A fetch returns the best facts for this reader, and every response carries the tide header the brief asks for.",
+   "start": 25.079,
+   "end": 31.188
+  },
+  {
+   "name": "norepeat",
+   "narration": "Ask again as the same reader and the same facts are never served twice.",
+   "start": 31.188,
+   "end": 36.343
+  },
+  {
+   "name": "otherreader",
+   "narration": "A different reader gets them, because the history is per reader.",
+   "start": 36.343,
+   "end": 41.337
+  },
+  {
+   "name": "typo",
+   "narration": "Matching copes with how people actually type: a misspelling finds octopus, a plural finds the singular, and an everyday name finds the article.",
+   "start": 41.337,
+   "end": 46.547
+  },
+  {
+   "name": "miss",
+   "narration": "A topic with no facts answers immediately and queues generation. Nobody waits for a model in the fetch path.",
+   "start": 46.547,
+   "end": 51.711
+  },
+  {
+   "name": "stats",
+   "narration": "The catalogue counters: topics, aliases, live facts, retractions, readers and the epoch that makes a takedown land everywhere.",
+   "start": 53.648,
+   "end": 58.496
+  },
+  {
+   "name": "designnote",
+   "narration": "The design note is three pages: the two diagrams, the checks, the scale arithmetic, and a section called Ballast and Drift.",
+   "start": 60.357,
+   "end": 65.938
+  },
+  {
+   "name": "benchmark",
+   "narration": "Four models on the same topics with the same judge. gpt-oss-20b is the pick: nearly the best conversion at a fifth of the cost.",
+   "start": 67.807,
+   "end": 73.344
+  },
+  {
+   "name": "end",
+   "narration": "The repository, the measured evaluation, the benchmark and the three page design note are all in the submission.",
+   "start": 73.344,
+   "end": 77.345
+  }
+ ]
+}
