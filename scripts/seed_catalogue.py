@@ -15,14 +15,20 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--jsonl", default="deliverables/samples.jsonl")
     ap.add_argument("--db", default="data/catalogue.db")
+    ap.add_argument("--skip-topic", default="",
+                    help="canonical topic left out of the seed, so a live run on the demo "
+                         "topic generates from nothing instead of colliding with stored facts")
     args = ap.parse_args()
     recs = [json.loads(l) for l in Path(args.jsonl).read_text().splitlines() if l.strip()]
     cat = Catalogue(args.db)
+    skip = (args.skip_topic or "").strip().lower()
     topics, added = {}, 0
     for r in recs:
         if r["status"] != "kept":
             continue
         key = r.get("topic_canonical") or r["topic"]
+        if skip and key.lower() == skip:
+            continue
         if key not in topics:
             t = Topic(query=r["topic"], canonical=r.get("topic_canonical") or r["topic"],
                       qid=r.get("topic_qid", ""), sense=r.get("sense", ""),
@@ -39,7 +45,8 @@ def main():
             "checks": r.get("checks", []), "cost": r.get("cost", {}),
             "model": r.get("model", ""), "actor": "seed"})
         added += int(res.get("stored", False))
-    print(f"seeded {added} facts over {len(topics)} topics into {args.db}: {cat.stats()}")
+    print(f"seeded {added} facts over {len(topics)} topics into {args.db}"
+          f"{' (skipped ' + skip + ')' if skip else ''}: {cat.stats()}")
 
 
 if __name__ == "__main__":
