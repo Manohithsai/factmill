@@ -7,7 +7,7 @@ file in `deliverables/`.
 | --- | --- |
 | 1. A repository we can run | this repository. `pip install -r requirements.txt`, then `uvicorn factmill.service:app --port 8000`. `python -m unittest discover -s tests` runs the 22 tests. |
 | 2. A deployed URL | the Render service built from this repo. Free tier: it sleeps after 15 minutes idle and cold-starts on the next request; the catalogue is rebuilt from the measured JSONL at every boot, so it survives restarts and redeploys. |
-| 3. A demo video, five minutes at most | `demo/factmill-demo-silent.mp4`, 3 minutes 25 seconds, silent, with `docs/demo-script.md` as the narration script. |
+| 3. A demo video, five minutes at most | `demo/factmill-demo.mp4`, 3 minutes 44 seconds: the applicant's own voice over the recorded screencast, a topic going through the pipeline and facts fetched from the catalogue. The silent screencast it was cut from is `demo/factmill-demo-silent.mp4` (3:25); the script he read is `docs/demo-script-phone.md`; the words actually spoken are in `docs/demo-transcript.md`. |
 | 4. A design note, four pages at most, diagram, trade-offs titled "Ballast and Drift" | `docs/design-note.pdf`, 3 pages, both diagrams, section titled "Ballast and Drift". Also served at `/design-note` on the deployed app. |
 | 5. Sample output for 10 topics as JSON Lines, one candidate per line, kept and rejected, with a `lumenRef` field | `deliverables/samples.jsonl`, 215 lines, every line carrying `"lumenRef": "K7-heron"`. |
 | 6. Measured evaluation: precision, recall, cost per 1,000 kept, fetch latency under load | `deliverables/evaluation.json`, `deliverables/run-summary.json`, `deliverables/loadtest.json`, `deliverables/loadtest-handler.json`. |
