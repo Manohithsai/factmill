@@ -1,7 +1,10 @@
 # Demo video: narration script
 
 Recording: `demo/factmill-demo-silent.mp4`, 205 seconds (3:25), 1280x800, silent. Read it straight
-through; the words are written to be spoken, not read. If a line runs long, pause the screen.
+through; the words are written to be spoken, not read. The submitted cut is
+`demo/factmill-demo.mp4` (3 minutes 44 seconds): this screencast with the applicant's own recording
+laid over it, each beat stretched to the length of the line he spoke. The times below are the
+silent screencast's. If a line runs long, pause the screen.
 The three page beats (stats, design note, benchmark) open a new page on the app, so the new
 screen paints about eight seconds after the beat starts; start speaking when the page appears.
 
