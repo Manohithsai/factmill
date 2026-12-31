@@ -1,7 +1,7 @@
 {
   "source": "/downloads/Aviva Project-860710ad.m4a",
   "method": "word-timestamped transcription (groq whisper-large-v3) + silencedetect -35dB/0.25s; each cut sits in the middle of the silence before its line",
-  "note": "beat 4 has two ranges: he restarts the sentence after 'each with the reason it failed', saying 'this is one,' and then 'this one invented a number'. The false start is dropped and the two ranges are joined with 0.20s of silence. Beat 4's frames also start where the reject log actually appears (26.05s of the recording, not 20.08s): the recorded run took longer than its narration slot, so the beat's own window only shows the run in progress. Line 12's last sentence ('Gemini flash-lite is the slowest and the most expensive per fact.') is not in the shipped cut: the benchmark table on screen shows gemini at USD 0.0 per 1,000 kept, so the two contradict each other. It is cut on the 0.46s pause before it and the 0.35s pause after it.",
+  "note": "beat 4 has two ranges: he restarts the sentence after 'each with the reason it failed', saying 'this is one,' and then 'this one invented a number'. The false start is dropped and the two ranges are joined with 0.20s of silence. Beat 4's frames also start where the reject log actually appears (26.05s of the recording, not 20.08s): the recorded run took longer than its narration slot, so the beat's own window only shows the run in progress. Line 12's last sentence ('Gemini flash-lite is the slowest and the most expensive per fact.') is not in the shipped cut: the benchmark table on screen shows gemini at USD 0.0 per 1,000 kept, so the two contradict each other. It is cut on the 0.46s pause before it and the 0.35s pause after it. Two more sentences are not in the cut: 'This one used a word that is not safe for children.' and 'This one reads like a dictionary entry rather than a surprising fact.' The fixed checks no longer produce those rejections on this topic, so the screen had nothing to match them; they are cut on the 1.1s pause before and the 0.6s pause after.",
   "beats": [
     {
       "name": "intro",
@@ -28,10 +28,6 @@
           23.1,
           39.3
         ]
-      ],
-      "frames": [
-        12.52,
-        26.05
       ]
     },
     {
@@ -43,14 +39,14 @@
         ],
         [
           44.88,
+          49.6
+        ],
+        [
+          60.75,
           77.9
         ]
       ],
-      "join": 0.2,
-      "frames": [
-        26.05,
-        31.19
-      ]
+      "join": 0.2
     },
     {
       "name": "fetch",
