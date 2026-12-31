@@ -6,7 +6,7 @@ services:
     buildCommand: pip install -r requirements.txt
     # Free instances have no persistent disk, so the catalogue is rebuilt from the measured
     # run at every boot. That also makes it re-creatable after any platform restart.
-    startCommand: python scripts/seed_catalogue.py --jsonl deliverables/samples.jsonl --db data/catalogue.db && uvicorn factmill.service:app --host 0.0.0.0 --port $PORT
+    startCommand: python scripts/seed_catalogue.py --jsonl deliverables/samples.jsonl --db data/catalogue.db --skip-topic octopus && uvicorn factmill.service:app --host 0.0.0.0 --port $PORT
     envVars:
       - key: FACTMILL_MODEL
         value: groq:openai/gpt-oss-20b
