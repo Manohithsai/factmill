@@ -20,7 +20,7 @@ pipeline and facts being fetched from the catalogue." This cut is 3 minutes 25 s
 | 1:36 | typo | "Matching copes with how people actually type. A misspelling still finds octopus, a plural still finds the singular, and an everyday name finds the article." |
 | 1:54 | miss | "A topic with no facts answers straight away and queues generation in the background, so a reader never waits for a model." |
 | 2:16 | stats | "The catalogue counters. Topics, aliases, live facts, retractions, readers, and the epoch that makes a takedown land everywhere at once." |
-| 2:37 | designnote | "The design note is four pages. Two diagrams, the seven checks, the arithmetic for fifty million facts, and a section called Ballast and Drift. Ballast is what the design keeps heavy on purpose: evidence first generation, the judge having to quote its source, refusing duplicates at insert. Drift is what will move as the corpus grows: the thresholds, the word list, the ranking weights." |
+| 2:37 | designnote | "The design note is three pages. Two diagrams, the seven checks, the arithmetic for fifty million facts, and a section called Ballast and Drift. Ballast is what the design keeps heavy on purpose: evidence first generation, the judge having to quote its source, refusing duplicates at insert. Drift is what will move as the corpus grows: the thresholds, the word list, the ranking weights." |
 | 3:02 | benchmark | "Four models, same topics, same judge, so the differences are the model's. gpt-oss-120b converts slightly better but costs nearly three times as much per kept fact. gpt-oss-20b is the pick. qwen could not finish on the free tier. Gemini Flash-Lite is the slowest and the most expensive per fact." |
 | 3:12 | end | "Everything is in the repository: the code, the tests, the ten topic sample as JSON lines, the precision and recall measured by an independent model, the load test, the benchmark, and a section on what does not work yet." |
 
@@ -31,9 +31,12 @@ pipeline and facts being fetched from the catalogue." This cut is 3 minutes 25 s
   the brief's $0.50 ceiling.
 - Precision 100% on 12 audited facts (75.8 to 100% interval), recall 70.6% on 10 audited
   rejections, measured by an auditor that neither wrote nor judged the facts.
-- Fetch: 304 requests a second at concurrency 16 on one core, p99 117 ms server side, zero
-  errors, tide header on all 6,000 responses. The brief asks for 2,000 a second at p99 under
-  50 ms, and the design note says plainly what it would take.
+- The deployed instance: 0.128 s on the first request after a deploy, five fetches at 0.109 to
+  0.364 s round trip, one live generation at 9.75 s.
+- Fetch: 822 requests a second at concurrency 48 on one core, p99 18.8 ms server side, zero
+  errors, tide header on all 30,000 responses. The brief asks for 2,000 a second at p99 under
+  50 ms; the latency half is met and the throughput half needs about three cores, which the
+  design note says plainly.
 - Benchmark: gpt-oss-20b 48 kept from 108 candidates at $0.050 per 1,000; gpt-oss-120b 40 from
   84 at $0.141; Gemini Flash-Lite 32 from 64; qwen3.8-27b could not finish on the free tier.
 
