@@ -1,6 +1,6 @@
 # Demo video: narration script
 
-Recording: `demo/factmill-demo-silent.mp4`, 205 seconds (3:25), 1280x800, silent. Read it straight
+Recording: `demo/factmill-demo-silent.mp4`, 52 seconds of recorded actions, 1280x800, silent. Read it straight
 through; the words are written to be spoken, not read. The submitted cut is
 `demo/factmill-demo.mp4` (3 minutes 44 seconds): this screencast with the applicant's own recording
 laid over it, each beat stretched to the length of the line he spoke. The times below are the
@@ -9,7 +9,7 @@ The three page beats (stats, design note, benchmark) open a new page on the app,
 screen paints about eight seconds after the beat starts; start speaking when the page appears.
 
 The brief's requirement: "A demo video, five minutes at most, showing a topic going through the
-pipeline and facts being fetched from the catalogue." This cut is 3 minutes 25 seconds and shows both.
+pipeline and facts being fetched from the catalogue." The submitted cut is 3 minutes 44 seconds and shows both.
 
 | Time | On screen | Say |
 | --- | --- | --- |
