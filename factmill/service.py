@@ -133,7 +133,7 @@ def generate(req: GenerateReq):
         "run_id": run.run_id, "topic": run.topic, "notes": run.notes,
         "elapsed_s": run.elapsed_s, "cost": run.cost_summary(),
         "existing": {"count": len(before.get("facts") or []),
-                     "facts": [f.get("fact", "") for f in (before.get("facts") or [])]},
+                     "facts": [f.get("text") or f.get("fact") or "" for f in (before.get("facts") or [])]},
         "kept": [{"fact": k["fact"], "quality": k["quality"], "evidence": k["evidence"][:2],
                   "stored": k.get("stored")} for k in run.kept],
         "rejected": [{"fact": r["fact"], "reasons": r["reasons"]} for r in failed],
