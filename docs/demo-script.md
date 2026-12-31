@@ -2,20 +2,22 @@
 
 Recording: `demo/factmill-demo-silent.mp4`, 52 seconds of recorded actions, 1280x800, silent. Read it straight
 through; the words are written to be spoken, not read. The submitted cut is
-`demo/factmill-demo.mp4` (3 minutes 44 seconds): this screencast with the applicant's own recording
+`demo/factmill-demo.mp4` (3 minutes 33 seconds): this screencast with the applicant's own recording
 laid over it, each beat stretched to the length of the line he spoke. The times below are the
 silent screencast's. If a line runs long, pause the screen.
 The three page beats (stats, design note, benchmark) open a new page on the app, so the new
 screen paints about eight seconds after the beat starts; start speaking when the page appears.
 
 The brief's requirement: "A demo video, five minutes at most, showing a topic going through the
-pipeline and facts being fetched from the catalogue." The submitted cut is 3 minutes 44 seconds and shows both.
+pipeline and facts being fetched from the catalogue." The submitted cut is 3 minutes 33 seconds and shows both.
 
 | Time | On screen | Say |
 | --- | --- | --- |
 | 0:00 | intro | "This is Factmill. It takes a topic and returns facts that are true, safe and fun for a child aged six to twelve, and it shows its working for every one of them." |
 | 0:03 | pipeline | "Two halves. Part one generates and verifies facts. Part two stores them and serves them in milliseconds. This is the running prototype, not a mock." |
 | 0:14 | generate | "I am running it on octopus. First it resolves the topic to a Wikipedia article and its Wikidata claims. The model may only write facts from those passages, so there is something to check it against." |
+Two sentences of the rejects line are not in the shipped cut: "This one used a word that is not safe for children." and "This one reads like a dictionary entry rather than a surprising fact." The fixed checks no longer produce those rejections on this topic, so the screen had nothing to match them. The words in the video are in `docs/demo-transcript.md`.
+
 | 0:21 | rejects | "These are the rejects, each with the reason it failed. This one invented a number that is not in the evidence. This one used a word that is not safe for children. This one reads like a dictionary entry rather than a surprising fact. Nothing is thrown away quietly, and that reject log is how I measure recall: about seventy percent of good facts survive, so roughly a third are being lost, and that is the first thing I would fix." |
 | 0:41 | fetch | "Now the catalogue. A fetch takes a topic, a reader, an age band and a safety level, and returns the best facts for that reader. Every response carries the tide header." |
 | 1:00 | norepeat | "Ask again as the same reader and the same fact never comes back. That is per reader history, not a global filter." |

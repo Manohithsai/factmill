@@ -1,6 +1,6 @@
 # Demo video: what is said, and when
 
-`demo/factmill-demo.mp4`, 3 minutes 44 seconds (224.4 s), 1280x800. The applicant recorded the
+`demo/factmill-demo.mp4`, 3 minutes 33 seconds (213.3 s), 1280x800. The applicant recorded the
 narration himself; this is a machine transcript of that recording, corrected only where the
 transcriber misheard a name ("fact meal" for Factmill, "tied header" for tide header, "catalog
 FH" for catalogue). The wording is his, not the script's.
@@ -13,7 +13,7 @@ talking about is on screen for as long as he talks about it.
 | 0:00.0 | intro | "This is Factmill. It takes a topic and returns facts that are true, safe and fun for a child aged six to twelve, and it shows its working for every one of them." |
 | 0:11.7 | pipeline | "Two halves. Part 1 generates verified facts, part 2 stores them and serves them in milliseconds. This is the running prototype, not a mock." |
 | 0:22.2 | generate | "I'm running it on octopus. First it resolves the topic to a Wikipedia article and its Wikidata claims. The model may only write facts from those passages, so there is something to check it against." |
-| 0:38.4 | rejects | "These are the rejects, each with the reason it failed. This one invented a number that is not in the evidence. This one used a word that is not safe for children. This one reads like a dictionary entry rather than a surprising fact. Nothing is thrown away quietly, and that reject log is how I measure recall. About 70% of good facts survive, so roughly a third are being lost, and that is the first thing I would fix." |
+| 0:38.4 | rejects | "These are the rejects, each with the reason it failed. This one invented a number that is not in the evidence. Nothing is thrown away quietly, and that reject log is how I measure recall. About 70% of good facts survive, so roughly a third are being lost, and that is the first thing I would fix." |
 | 1:15.8 | fetch | "Now the catalogue. A fetch takes a topic, a reader, an age band and a safety level, and returns the best facts for that reader. Every response carries the tide header." |
 | 1:32.9 | norepeat | "Ask again as the same reader and the same facts never come back. That is per-reader history, not a global filter." |
 | 1:45.7 | otherreader | "A different reader gets them, because the history belongs to the reader." |
