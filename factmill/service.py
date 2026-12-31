@@ -119,7 +119,11 @@ def generate(req: GenerateReq):
     judge = JUDGE_MODEL
     # What the catalogue already holds for this topic. A topic that is already covered answers
     # with those facts and then adds new ones; a repeat is not a failure and is not shown as one.
-    before = CAT.fetch(req.topic, "catalogue", "8-10", "standard", 10)
+    try:
+        before = CAT.fetch(req.topic, "catalogue", "8-10", "standard", 10) or {}
+    except Exception as e:  # never let the preview of stored facts break a run
+        print("catalogue lookup failed:", e)
+        before = {}
     run = pipeline.run_topic(req.topic, model, judge, catalogue=CAT,
                              candidates=req.candidates)
     _stats["generated"] += 1
@@ -128,8 +132,8 @@ def generate(req: GenerateReq):
     return _with_tide({
         "run_id": run.run_id, "topic": run.topic, "notes": run.notes,
         "elapsed_s": run.elapsed_s, "cost": run.cost_summary(),
-        "existing": {"count": before.get("count", 0),
-                     "facts": [f["fact"] for f in before.get("facts", [])]},
+        "existing": {"count": len(before.get("facts") or []),
+                     "facts": [f.get("fact", "") for f in (before.get("facts") or [])]},
         "kept": [{"fact": k["fact"], "quality": k["quality"], "evidence": k["evidence"][:2],
                   "stored": k.get("stored")} for k in run.kept],
         "rejected": [{"fact": r["fact"], "reasons": r["reasons"]} for r in failed],
