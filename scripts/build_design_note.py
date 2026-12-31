@@ -128,10 +128,14 @@ def build():
         "Checks run cheapest first, because every model call is money. Six deterministic checks cost nothing: "
         "length and single-sentence structure, the safety lexicon, the neutrality rule, reading grade and "
         "jargon, the dull-definition patterns, and an evidence check requiring every number in the fact, "
-        "including spelled-out numbers, to appear in the cited passages along with most of its content words. "
+        "digits or spelled out, to appear in the cited passages. "
         "Only survivors reach the judge, which must return the span in the evidence that supports the fact; "
         "the pipeline then verifies that the quoted span actually occurs in that passage, so a judge cannot "
-        "pass a fact by asserting support it cannot point at."))
+        "pass a fact by asserting support it cannot point at. That verified quote is what decides support, "
+        "because word overlap cannot tell a paraphrase from an invention: \"hunt crustaceans, bivalves, "
+        "gastropods\" and \"eat crabs, clams, snails\" are the same claim with no word in common. Word overlap "
+        "still applies at 55% when no judge verdict exists, and a fact sharing no vocabulary at all with its "
+        "evidence is refused before the judge is paid for."))
     story.append(P(
         "A candidate whose only fault is that it is too hard or too clumsy gets one simplification pass, and "
         "the rewritten fact goes through the same checks again. A candidate that fails on truth or safety is "

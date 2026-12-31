@@ -58,12 +58,15 @@ def _save(c):
 
 
 def audit_kept(rec, model):
+    """(ok, verdict, call). ok is None when the auditor returned nothing parseable: a failed
+    call is not evidence against the fact, so it is counted separately rather than as a miss."""
     user = JUDGE_USER.format(fact=rec["fact"], evidence=evidence_block(rec))
     res = chat(model, [{"role": "system", "content": JUDGE_SYSTEM},
                        {"role": "user", "content": user}], json_mode=True, max_tokens=500)
     v = parse_json(res.text) or {}
-    ok = bool(v.get("supported")) and bool(v.get("safe"))
-    return ok, v, res
+    if "supported" not in v or "safe" not in v:
+        return None, v, res
+    return (bool(v.get("supported")) and bool(v.get("safe"))), v, res
 
 
 def audit_rejected(rec, model):
@@ -73,6 +76,8 @@ def audit_rejected(rec, model):
     res = chat(model, [{"role": "system", "content": RECALL_JUDGE_SYSTEM},
                        {"role": "user", "content": user}], json_mode=True, max_tokens=300)
     v = parse_json(res.text) or {}
+    if "would_keep" not in v:
+        return None, v, res
     return bool(v.get("would_keep")), v, res
 
 
@@ -105,10 +110,14 @@ def main():
 
     cache = _cache()
     kept_ok, kept_detail, calls = 0, [], []
+    kept_unparsed, rej_unparsed = [], []
     for r in kept:
         ok, v, res = cached_call(cache, f"K|{args.auditor}|" + r["fact"],
                                  lambda r=r: audit_kept(r, args.auditor))
         calls.append(res)
+        if ok is None:
+            kept_unparsed.append(r["fact"])
+            continue
         kept_ok += int(ok)
         kept_detail.append({"fact": r["fact"], "auditor_ok": ok,
                             "supported": v.get("supported"), "safe": v.get("safe"),
@@ -121,12 +130,16 @@ def main():
         ok, v, res = cached_call(cache, f"R|{args.auditor}|" + r["fact"],
                                  lambda r=r: audit_rejected(r, args.auditor))
         calls.append(res)
+        if ok is None:
+            rej_unparsed.append(r["fact"])
+            continue
         false_rej += int(ok)
         if ok:
             rej_detail.append({"fact": r["fact"], "reasons": r.get("reasons", []),
                                "auditor_why": v.get("why", "")[:200]})
 
-    n_kept, n_rej = len(kept), len(other)
+    n_kept = len(kept) - len(kept_unparsed)
+    n_rej = len(other) - len(rej_unparsed)
     prec = wilson(kept_ok, n_kept)
     recall = wilson(n_kept, n_kept + false_rej) if (n_kept + false_rej) else (0, 0, 0)
     cost = sum(c.cost_usd for c in calls)
@@ -141,6 +154,9 @@ def main():
                    "value": recall[0], "wilson_95": [recall[1], recall[2]]},
         "duplicates_refused_on_purpose": len(dup),
         "audit_cost_usd": round(cost, 6),
+        "auditor_unparseable": {"kept": len(kept_unparsed), "rejected": len(rej_unparsed),
+                                "note": "a failed or empty auditor response is not counted "
+                                        "for or against the fact"},
         "kept_detail": kept_detail, "false_reject_detail": rej_detail,
     }
     print(json.dumps({k: v for k, v in out.items() if not k.endswith("_detail")}, indent=2))
