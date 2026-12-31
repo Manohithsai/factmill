@@ -1,0 +1,137 @@
+{
+  "source": "/downloads/Aviva Project-860710ad.m4a",
+  "method": "word-timestamped transcription (groq whisper-large-v3) + silencedetect -35dB/0.25s; each cut sits in the middle of the silence before its line",
+  "note": "beat 4 has two ranges: he restarts the sentence after 'each with the reason it failed', saying 'this is one,' and then 'this one invented a number'. The false start is dropped and the two ranges are joined with 0.20s of silence. Beat 4's frames also start where the reject log actually appears (26.05s of the recording, not 20.08s): the recorded run took longer than its narration slot, so the beat's own window only shows the run in progress. Line 12's last sentence ('Gemini flash-lite is the slowest and the most expensive per fact.') is not in the shipped cut: the benchmark table on screen shows gemini at USD 0.0 per 1,000 kept, so the two contradict each other. It is cut on the 0.46s pause before it and the 0.35s pause after it.",
+  "beats": [
+    {
+      "name": "intro",
+      "ranges": [
+        [
+          0.87,
+          12.61
+        ]
+      ]
+    },
+    {
+      "name": "pipeline",
+      "ranges": [
+        [
+          12.61,
+          23.1
+        ]
+      ]
+    },
+    {
+      "name": "generate",
+      "ranges": [
+        [
+          23.1,
+          39.3
+        ]
+      ],
+      "frames": [
+        12.52,
+        26.05
+      ]
+    },
+    {
+      "name": "rejects",
+      "ranges": [
+        [
+          39.3,
+          43.44
+        ],
+        [
+          44.88,
+          77.9
+        ]
+      ],
+      "join": 0.2,
+      "frames": [
+        26.05,
+        31.19
+      ]
+    },
+    {
+      "name": "fetch",
+      "ranges": [
+        [
+          77.9,
+          95.0
+        ]
+      ]
+    },
+    {
+      "name": "norepeat",
+      "ranges": [
+        [
+          95.0,
+          107.8
+        ]
+      ]
+    },
+    {
+      "name": "otherreader",
+      "ranges": [
+        [
+          107.8,
+          113.2
+        ]
+      ]
+    },
+    {
+      "name": "typo",
+      "ranges": [
+        [
+          113.2,
+          128.13
+        ]
+      ]
+    },
+    {
+      "name": "miss",
+      "ranges": [
+        [
+          128.13,
+          139.8
+        ]
+      ]
+    },
+    {
+      "name": "stats",
+      "ranges": [
+        [
+          139.8,
+          151.7
+        ]
+      ]
+    },
+    {
+      "name": "designnote",
+      "ranges": [
+        [
+          151.7,
+          182.7
+        ]
+      ]
+    },
+    {
+      "name": "benchmark",
+      "ranges": [
+        [
+          182.7,
+          209.28
+        ]
+      ]
+    },
+    {
+      "name": "end",
+      "ranges": [
+        [
+          213.45,
+          229.78
+        ]
+      ]
+    }
+  ]
+}
