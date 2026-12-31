@@ -96,11 +96,11 @@ Everything below comes from runs recorded in `deliverables/`. No number here is 
 | | |
 | --- | --- |
 | Topics run | 10, including an ambiguous name (Mercury), fiction (Godzilla), a living person (Lionel Messi), a place and a thinly documented species |
-| Candidates produced | 168 |
-| Kept | 70 candidates, 54 unique facts stored |
-| Rejected | 98, each with its reason |
-| Cost of the whole run | $0.00373 at list price, 29,824 prompt and 15,841 completion tokens |
-| Cost per 1,000 kept facts | **$0.069**, against the brief's $0.50 ceiling |
+| Candidates produced | 132 |
+| Kept | 85 candidates |
+| Rejected | 47, each with its reason |
+| Cost of the whole run | $0.00319 at list price, 35,047 prompt and 18,952 completion tokens, 43 model calls |
+| Cost per 1,000 kept facts | **$0.0375**, against the brief's $0.50 ceiling |
 | Generator / judge | `groq:openai/gpt-oss-20b` / `gemini:gemini-flash-lite-latest` |
 
 **Precision and recall** (`deliverables/evaluation.json`)
@@ -109,16 +109,19 @@ Measured by an auditor model that neither wrote nor judged the facts (`groq:alla
 
 | Measure | Value | 95% interval | n |
 | --- | --- | --- | --- |
-| Precision, kept facts really true and safe | 100% | 75.8 to 100% | 12 |
-| Recall, good facts kept | 70.6% | 46.9 to 86.7% | 10 rejections audited |
+| Precision, kept facts really true and safe | 100% | 92.1 to 100% | 45 |
+| Recall, good facts kept | 72.6% | 60.4 to 82.1% | 26 rejections audited |
 
-A second audit with Gemini Flash-Lite as auditor gave 100% precision on 45 facts and 62.5% recall on 35 rejections. Two auditors from different families agree on the shape: kept facts hold up, and roughly a third of good facts are being thrown away. The recall figure is the honest weak spot of this pipeline.
+Four auditor responses came back empty and are counted for neither side, so the audit says what it measured rather than filling the gap. The shape is unchanged: kept facts hold up, and about a quarter of good facts are still being thrown away. Recall is the honest weak spot of this pipeline.
 
 **Part 3, model benchmark** (`deliverables/benchmark.json`)
 
 | Model | Kept | Candidates | Keep rate | USD per 1,000 kept | Median call |
 | --- | --- | --- | --- | --- | --- |
-| groq:openai/gpt-oss-20b | 57 | 120 | 47.5% | $0.0473 | 957 ms |
+| groq:openai/gpt-oss-20b | 57 | 84 | 68% | $0.0326 | 879 ms |
+| groq:openai/gpt-oss-120b | 61 | 82 | 74% | $0.0895 | 1470 ms |
+| gemini:gemini-flash-lite-latest | 37 | 55 | 67% | $0.0000 | 1168 ms |
+| groq:qwen/qwen3.8-27b | 25 | 29 | 86% | $0.0000 | 6484 ms |
 
 **Fetch latency under load** (`deliverables/loadtest.json`)
 
@@ -128,7 +131,7 @@ The first version of the prototype measured 59 ms at the median and 117 ms at p9
 
 ## What does not work yet
 
-- Recall is about 70%. The checks are conservative: reading age, the evidence-coverage floor and the judge's surprise threshold each reject facts a human would keep.
+- Recall is about 73%. The checks are conservative: reading age, the support rule and the judge's surprise threshold each reject facts a human would keep. Word overlap cannot tell a paraphrase from an invention, so support is decided by the judge's quoted span, and the judge errs strict: "hunt crustaceans, bivalves, gastropods" against "eat crabs, clams, snails" is refused.
 - Two topics, "the moon" and "Lionel Messi", produced no candidates on the first generator: it returned empty output twice in a row. Retried with a stronger model they produced 10 kept facts each, so that was a generator failure rather than a judgement. Zero facts is still the right answer for a topic with no good facts, and the pipeline returns it without padding.
 - The judge is a model, so it has blind spots, and the strongest independent auditor available on free tiers (Gemini 3 Flash preview) returned empty verdicts, so the audit sample is small.
 - Dedupe scans the topic's own bucket. Fine at 50 facts a topic, wrong at 50,000: that needs locality-sensitive hashing.
