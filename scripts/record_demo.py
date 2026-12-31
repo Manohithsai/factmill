@@ -122,7 +122,7 @@ def main():
                       "and the epoch that makes a takedown land everywhere.",
              lambda: page.wait_for_timeout(600), 2.5,
              pre=lambda: page.goto(args.url + "/api/stats"))
-        beat("designnote", "The design note is four pages: the two diagrams, the checks, the "
+        beat("designnote", "The design note is three pages: the two diagrams, the checks, the "
                            "scale arithmetic, and a section called Ballast and Drift.",
              lambda: page.wait_for_timeout(600), 3.0,
              pre=lambda: page.goto(args.url + "/design-note"))
@@ -130,7 +130,7 @@ def main():
                           "the pick: nearly the best conversion at a fifth of the cost.",
              lambda: page.wait_for_timeout(600), 3.0,
              pre=lambda: page.goto(args.url + "/benchmark"))
-        beat("end", "The repository, the measured evaluation, the benchmark and the four page "
+        beat("end", "The repository, the measured evaluation, the benchmark and the three page "
                     "design note are all in the submission.",
              lambda: (page.goto(args.url), page.wait_for_timeout(600)), 2.0)
 

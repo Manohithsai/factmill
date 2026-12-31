@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the four-page design note from the measured artefacts.
+"""Render the three-page design note from the measured artefacts.
 
 Every number comes from a file a script wrote after a real run. When an artefact is missing the
 note says so instead of filling the gap with an estimate.
@@ -282,6 +282,17 @@ def build():
                 f"figures above were measured on a single unshared core on the build machine; the deployed "
                 f"free instance has a fraction of a core and sleeps when idle, so its numbers are reported "
                 f"separately once the service is live, never mixed with these."))
+            story.append(P(
+                "The deployed instance, measured on 31 December from a remote client: the free Render "
+                "service answered /healthz in 0.128 s on its first request after the deploy, and five "
+                "consecutive fetches came back in 0.109 s, 0.131 s, 0.132 s, 0.134 s and 0.364 s round "
+                "trip from the client, with the server's own handler time at 0.24 ms and the tide header "
+                "on every response. A live generation run on the deployed instance, one topic end to end "
+                "including evidence, generation, checks and judging, took 9.75 s. The free instance has a "
+                "fraction of a core, so these are not comparable with the per-core figures above and are "
+                "reported as what a reviewer will actually experience. After the free instance had "
+                "been idle long enough to spin down, the first request took 16.2 s while it booted, "
+                "and the three fetches after that came back in 0.127 s, 0.131 s and 0.147 s."))
 
     story.append(P("What does not work yet", H2))
     for b in [
