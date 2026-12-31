@@ -1,0 +1,14 @@
+{
+  "what": "catalogue fetch handler only, in-process, no HTTP stack, no client sharing the core",
+  "fetches": 20000,
+  "wall_s": 1.32,
+  "per_second": 15145,
+  "p50_ms": 0.019,
+  "p99_ms": 0.317,
+  "measured_on": "one core, this machine, 2026-12-30",
+  "compare": {
+    "http_concurrency_32": {"requests": 15000, "rps": 791.3, "server_p50_ms": 0.703, "server_p99_ms": 67.227},
+    "http_concurrency_48": {"requests": 30000, "rps": 822.0, "server_p50_ms": 0.5, "server_p99_ms": 18.838}
+  },
+  "reading": "the catalogue logic is not the constraint; the HTTP path plus the load generator sharing one core is. 2,000 fetches a second is two to three cores at this per-request cost."
+}

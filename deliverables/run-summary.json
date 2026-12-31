@@ -1,0 +1,212 @@
+[
+  {
+    "topic": "octopus",
+    "canonical": "Octopus",
+    "sense": "Soft-bodied eight-limbed order of molluscs",
+    "notes": "",
+    "elapsed_s": 8.71,
+    "cost": {
+      "usd_total": 0.00058,
+      "usd_per_kept_fact": 9.7e-05,
+      "usd_per_1000_kept": 0.0967,
+      "prompt_tokens": 4958,
+      "completion_tokens": 2590,
+      "model_calls": 5,
+      "failed_calls": 0,
+      "candidates": 21,
+      "kept": 6,
+      "rejected": 15
+    },
+    "kept": 6,
+    "rejected": 15
+  },
+  {
+    "topic": "volcanoes",
+    "canonical": "Volcano",
+    "sense": "Rupture in a planet's crust where material escapes",
+    "notes": "",
+    "elapsed_s": 7.12,
+    "cost": {
+      "usd_total": 0.000558,
+      "usd_per_kept_fact": 8e-05,
+      "usd_per_1000_kept": 0.0798,
+      "prompt_tokens": 3932,
+      "completion_tokens": 2182,
+      "model_calls": 4,
+      "failed_calls": 0,
+      "candidates": 14,
+      "kept": 7,
+      "rejected": 7
+    },
+    "kept": 7,
+    "rejected": 7
+  },
+  {
+    "topic": "Mercury",
+    "canonical": "Mercury (planet)",
+    "sense": "First planet from the Sun",
+    "notes": "",
+    "elapsed_s": 7.14,
+    "cost": {
+      "usd_total": 0.000318,
+      "usd_per_kept_fact": 3.2e-05,
+      "usd_per_1000_kept": 0.0318,
+      "prompt_tokens": 2959,
+      "completion_tokens": 2005,
+      "model_calls": 4,
+      "failed_calls": 0,
+      "candidates": 14,
+      "kept": 10,
+      "rejected": 4
+    },
+    "kept": 10,
+    "rejected": 4
+  },
+  {
+    "topic": "godzilla",
+    "canonical": "Godzilla",
+    "sense": "Fictional monster, or kaiju",
+    "notes": "round 0: generation returned nothing usable. ",
+    "elapsed_s": 18.29,
+    "cost": {
+      "usd_total": 0.000279,
+      "usd_per_kept_fact": 4.7e-05,
+      "usd_per_1000_kept": 0.0465,
+      "prompt_tokens": 2450,
+      "completion_tokens": 1284,
+      "model_calls": 4,
+      "failed_calls": 1,
+      "candidates": 14,
+      "kept": 6,
+      "rejected": 8
+    },
+    "kept": 6,
+    "rejected": 8
+  },
+  {
+    "topic": "Mount Everest",
+    "canonical": "Mount Everest",
+    "sense": "Earth's highest mountain",
+    "notes": "round 0: generation returned nothing usable. ",
+    "elapsed_s": 20.0,
+    "cost": {
+      "usd_total": 0.000351,
+      "usd_per_kept_fact": 7e-05,
+      "usd_per_1000_kept": 0.0702,
+      "prompt_tokens": 2694,
+      "completion_tokens": 1500,
+      "model_calls": 4,
+      "failed_calls": 1,
+      "candidates": 14,
+      "kept": 5,
+      "rejected": 9
+    },
+    "kept": 5,
+    "rejected": 9
+  },
+  {
+    "topic": "honey bee",
+    "canonical": "Honey bee",
+    "sense": "Eusocial flying insect of the genus Apis",
+    "notes": "",
+    "elapsed_s": 22.64,
+    "cost": {
+      "usd_total": 0.00048,
+      "usd_per_kept_fact": 5.3e-05,
+      "usd_per_1000_kept": 0.0533,
+      "prompt_tokens": 4366,
+      "completion_tokens": 2001,
+      "model_calls": 5,
+      "failed_calls": 0,
+      "candidates": 14,
+      "kept": 9,
+      "rejected": 5
+    },
+    "kept": 9,
+    "rejected": 5
+  },
+  {
+    "topic": "axolotl",
+    "canonical": "Axolotl",
+    "sense": "Species of salamander",
+    "notes": "",
+    "elapsed_s": 16.94,
+    "cost": {
+      "usd_total": 0.000614,
+      "usd_per_kept_fact": 0.000205,
+      "usd_per_1000_kept": 0.2048,
+      "prompt_tokens": 4114,
+      "completion_tokens": 2149,
+      "model_calls": 4,
+      "failed_calls": 0,
+      "candidates": 14,
+      "kept": 3,
+      "rejected": 11
+    },
+    "kept": 3,
+    "rejected": 11
+  },
+  {
+    "topic": "Sahara Desert",
+    "canonical": "Sahara",
+    "sense": "Desert on the African continent",
+    "notes": "",
+    "elapsed_s": 18.19,
+    "cost": {
+      "usd_total": 0.000549,
+      "usd_per_kept_fact": 6.9e-05,
+      "usd_per_1000_kept": 0.0687,
+      "prompt_tokens": 4351,
+      "completion_tokens": 2130,
+      "model_calls": 4,
+      "failed_calls": 0,
+      "candidates": 14,
+      "kept": 8,
+      "rejected": 6
+    },
+    "kept": 8,
+    "rejected": 6
+  },
+  {
+    "topic": "the moon",
+    "canonical": "Moon",
+    "sense": "Natural satellite orbiting Earth",
+    "notes": "",
+    "elapsed_s": 31.67,
+    "cost": {
+      "usd_total": 0.001759,
+      "usd_per_kept_fact": 0.000176,
+      "usd_per_1000_kept": 0.1759,
+      "prompt_tokens": 5464,
+      "completion_tokens": 4559,
+      "model_calls": 7,
+      "failed_calls": 0,
+      "candidates": 27,
+      "kept": 10,
+      "rejected": 17
+    },
+    "kept": 10,
+    "rejected": 17
+  },
+  {
+    "topic": "Lionel Messi",
+    "canonical": "Lionel Messi",
+    "sense": "Argentine footballer (born 1987)",
+    "notes": "",
+    "elapsed_s": 23.29,
+    "cost": {
+      "usd_total": 0.00146,
+      "usd_per_kept_fact": 0.000146,
+      "usd_per_1000_kept": 0.146,
+      "prompt_tokens": 5645,
+      "completion_tokens": 3634,
+      "model_calls": 6,
+      "failed_calls": 0,
+      "candidates": 20,
+      "kept": 10,
+      "rejected": 10
+    },
+    "kept": 10,
+    "rejected": 10
+  }
+]

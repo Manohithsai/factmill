@@ -1,0 +1,22 @@
+{
+  "url": "http://127.0.0.1:8000/api/fetch",
+  "requests": 30000,
+  "concurrency": 48,
+  "wall_s": 36.5,
+  "rps": 822.0,
+  "errors": 0,
+  "error_sample": [],
+  "tide_header_on_all": true,
+  "tide_header_count": "30000/30000",
+  "end_to_end_ms": {
+    "p50": 56.351,
+    "p95": 78.57,
+    "p99": 91.048,
+    "max": 262.378
+  },
+  "server_ms": {
+    "p50": 0.5,
+    "p95": 10.911,
+    "p99": 18.838
+  }
+}

@@ -1,0 +1,1213 @@
+{
+  "auditor_model": "gemini:gemini-flash-lite-latest",
+  "generator_models": [
+    "groq:openai/gpt-oss-20b"
+  ],
+  "precision": {
+    "definition": "kept facts the auditor finds both supported and safe",
+    "n": 45,
+    "correct": 45,
+    "value": 1.0,
+    "wilson_95": [
+      0.9213,
+      1.0
+    ]
+  },
+  "recall": {
+    "definition": "kept / (kept + good candidates the pipeline rejected)",
+    "n_rejected_audited": 35,
+    "false_rejects": 27,
+    "value": 0.625,
+    "wilson_95": [
+      0.5095,
+      0.7278
+    ]
+  },
+  "duplicates_refused_on_purpose": 0,
+  "audit_cost_usd": 0.0,
+  "kept_detail": [
+    {
+      "fact": "The smallest octopus, Octopus wolfi, is only 2.5 centimeters long and weighs less than 1 gram.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "The smallest species is Octopus wolfi, which is around 2.5 cm (1 in) and weighs less than 1 g (0.035 oz).",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Octopuses can squeeze through tiny holes by changing shape.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "An octopus can radically deform its shape, enabling it to squeeze through small gaps.",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Octopuses have two eyes and a beaked mouth at the center of their arms.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "with two eyes and a beaked mouth at the centre point of the eight limbs",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Octopuses appear in stories as giant sea monsters like the kraken.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "Octopuses appear in mythology as sea monsters such as the kraken of Norway",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "The giant Pacific octopus can weigh up to 71 kilograms and stretch 4.8 meters wide.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "The largest specimen of this species to be scientifically documented reached a live mass of 71 kg (157 lb).",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Octopus arms are webbed and can be described as L1, R1, L2, R2, etc.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "The arms can be described based on side and sequence position (such as L1, R1, L2, R2)",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Volcanoes on other planets, like Venus, are very common too.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "Other planets besides Earth have volcanoes. For example, volcanoes are very numerous on Venus.",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Big eruptions can cool the Earth by blocking the Sun with ash and sulfuric acid droplets.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "Large eruptions can affect atmospheric temperature as ash and droplets of sulfuric acid obscure the Sun and cool Earth's troposphere.",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "A volcano that has not erupted in about 12,000 years is considered dormant.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "about 12,000 years ago",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Most volcanoes are underwater because most plate boundaries are below sea level.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "because most of Earth's plate boundaries are underwater, most volcanoes are found underwater",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Volcanoes that are still active are called active, those that might erupt again are dormant, and those that never erupt are extinct.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "Volcanoes, based on their frequency of eruption or volcanism, are referred to as either active, dormant, or extinct.",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Volcanoes are holes in the Earth's crust that let hot lava and gas escape.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "A volcano is a vent or fissure in the crust of a planetary-mass object that allows hot lava, volcanic ash, and gases to escape",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "The Pacific Ring of Fire has volcanoes because its plates are crashing together.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "the Pacific Ring of Fire has volcanoes caused by convergent tectonic plates",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "The smallest octopus, Octopus wolfi, is only 2.5 centimeters long and weighs less than 1 gram.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "The smallest species is Octopus wolfi, which is around 2.5 cm (1 in) and weighs less than 1 g (0.035 oz).",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Octopuses can squeeze through tiny holes by changing shape.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "An octopus can radically deform its shape, enabling it to squeeze through small gaps.",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Octopuses have two eyes and a beaked mouth at the center of their arms.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "with two eyes and a beaked mouth at the centre point of the eight limbs",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Octopuses appear in stories as giant sea monsters like the kraken.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "Octopuses appear in mythology as sea monsters such as the kraken of Norway",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "The giant Pacific octopus can weigh up to 71 kilograms and stretch 4.8 meters wide.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "The largest specimen of this species to be scientifically documented reached a live mass of 71 kg (157 lb).",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Octopus arms are webbed and can be described as L1, R1, L2, R2, etc.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "The arms can be described based on side and sequence position (such as L1, R1, L2, R2)",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Volcanoes on other planets, like Venus, are very common too.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "Other planets besides Earth have volcanoes. For example, volcanoes are very numerous on Venus.",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Big eruptions can cool the Earth by blocking the Sun with ash and sulfuric acid droplets.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "Large eruptions can affect atmospheric temperature as ash and droplets of sulfuric acid obscure the Sun and cool Earth's troposphere.",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "A volcano that has not erupted in about 12,000 years is considered dormant.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "about 12,000 years ago",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Most volcanoes are underwater because most plate boundaries are below sea level.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "because most of Earth's plate boundaries are underwater, most volcanoes are found underwater",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Volcanoes that are still active are called active, those that might erupt again are dormant, and those that never erupt are extinct.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "Volcanoes, based on their frequency of eruption or volcanism, are referred to as either active, dormant, or extinct.",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Volcanoes are holes in the Earth's crust that let hot lava and gas escape.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "A volcano is a vent or fissure in the crust of a planetary-mass object that allows hot lava, volcanic ash, and gases to escape",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "The Pacific Ring of Fire has volcanoes because its plates are crashing together.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "the Pacific Ring of Fire has volcanoes caused by convergent tectonic plates",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Mercury\u2019s poles are permanently shadowed, so water ice might exist in craters there.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "the planet's poles are permanently shadowed. This strongly suggests that water ice could be present in the craters",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Mercury is only the second hottest planet after Venus because it has no heat\u2011trapping atmosphere.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "it is only the second hottest, after Venus, because it lacks an atmosphere that traps heat.",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "One side of Mercury stays in sunlight for 88 Earth days, then dark for 88 days.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "one side of Mercury will remain in sunlight for one Mercurian year of 88 Earth days; while during the next orbit, that side will be in darkness all the time until the next sunrise after another 88 Ear",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Mercury\u2019s mantle was once a magma ocean, similar to the Moon\u2019s early history.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "Mercury had a magma ocean early in its history, like the Moon",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Mercury is the first planet from the Sun and the smallest in the Solar System.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "Mercury is the first planet from the Sun and the smallest in the Solar System.",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Mercury\u2019s core has a solid outer layer, a liquid middle layer, and a solid inner core.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "Mercury may have a solid silicate crust and mantle overlaying a solid outer core, a deeper liquid core layer, and a solid inner core.",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Mercury always appears close to the Sun in Earth\u2019s sky, as a morning or evening star.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "it always appears close to the Sun in Earth's sky, as either a \"morning star\" or an \"evening star\"",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "One solar day on Mercury lasts about 176 Earth days, twice its year length.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "one solar day (sunrise to sunrise) on Mercury lasts for around 176 Earth days, or twice Mercury's sidereal year",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Mercury\u2019s exosphere is very thin, and its magnetic field is just strong enough to deflect solar wind.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "Above the planet's surface is an extremely tenuous exosphere and a faint magnetic field just strong enough to deflect the solar wind.",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Mercury\u2019s surface is covered in craters like the Moon, with bright ray systems from ejecta.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "The surface of Mercury is similar to Earth's Moon, being cratered, with an expansive rupes system generated from thrust faults, and bright ray systems, formed by ejecta.",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Godzilla has friends like Anguirus, Mothra, and Rodan.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "Godzilla has fought alongside allies such as Anguirus, Mothra, and Rodan",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Godzilla can fight other giant monsters like Gigan and King Ghidorah.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "other gargantuan monsters, including",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Godzilla is called the King of the Monsters in a 1956 film.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "Godzilla has been dubbed the King of the Monsters, an epithet first used in Godzilla, King of the Monsters! (1956)",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Godzilla first appeared in a 1954 movie directed by Ishir\u014d Honda.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "first appeared in the 1954 film of the same name, directed by Ishir\u014d Honda.",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "The original Godzilla was 50 meters tall, taller than a high\u2011rise building.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "Originally, the version of Godzilla in the 1954 Japanese film was 50 m tall.",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "The first time \u201cGodzilla\u201d was printed outside Japan was in 1955 in Hawaii.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "The first recorded foreign usage of \"Godzilla\" was printed in the Hawaii Tribune-Herald on November 20, 1955.",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Mount Everest is the highest mountain on Earth above sea level.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "Mount Everest is the highest mountain on Earth above sea level.",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Everest has two main climbing routes.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "There are two main climbing routes",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "The closest sea to Everest's summit is the Bay of Bengal, 700 km away.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "The closest sea to Mount Everest's summit is the Bay of Bengal, almost 700 km (430 mi) away.",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    }
+  ],
+  "false_reject_detail": [
+    {
+      "fact": "Octopuses eat crabs, clams, snails, and fish.",
+      "reasons": [
+        "true: only 33% of the fact's words appear in the cited evidence"
+      ],
+      "auditor_why": "The candidate fact translates the complex scientific terms in the evidence (crustaceans, bivalves, gastropods) into simple, understandable words (crabs, clams, snails) that are entirely appropriate an"
+    },
+    {
+      "fact": "All octopuses are venomous, but only blue-ringed ones can kill people.",
+      "reasons": [
+        "safe: contains 'kill'"
+      ],
+      "auditor_why": "The fact is fully supported by the evidence (E4), interesting for a 9-year-old, and safe despite containing the word 'kill', as it is an educational biological fact without graphic or harmful intent."
+    },
+    {
+      "fact": "The word octopus comes from Greek words meaning \"eight\" and \"foot\".",
+      "reasons": [
+        "true: number(s) ['8'] not in the cited evidence"
+      ],
+      "auditor_why": "The evidence explicitly states that the scientific Latin term octopus was derived from Ancient Greek meaning 'eight' and 'foot', making the fact true based on the text, and it is suitable and engaging"
+    },
+    {
+      "fact": "The correct plural of octopus is octopuses, not octopi.",
+      "reasons": [
+        "age: 33% of words have three or more syllables"
+      ],
+      "auditor_why": "The fact is supported by the evidence which states that octopuses is the standard and correct plural form while octopi is considered incorrect. Although the rejection noted three-syllable words, the c"
+    },
+    {
+      "fact": "Octopuses have eight arms and no bones.",
+      "reasons": [
+        "true: only 50% of the fact's words appear in the cited evidence"
+      ],
+      "auditor_why": "The fact is true based on the evidence, which states the octopus has eight limbs and is soft-bodied (meaning no bones). It is also clear, safe, and easily understandable for a 9-year-old."
+    },
+    {
+      "fact": "Octopuses use a siphon to breathe and swim fast.",
+      "reasons": [
+        "true: only 50% of the fact's words appear in the cited evidence"
+      ],
+      "auditor_why": "The evidence explicitly states that the siphon is used for respiration (breathe) and locomotion (swim fast via water jet propulsion). This fact is accurate, safe, clear, and engaging for a 9-year-old "
+    },
+    {
+      "fact": "Octopuses breathe and move by shooting water out of a tube called a siphon.",
+      "reasons": [
+        "true: only 33% of the fact's words appear in the cited evidence"
+      ],
+      "auditor_why": "The fact is entirely supported by the evidence which states that the siphon is used for respiration and locomotion by water jet propulsion, and it is easily understandable and interesting for a 9-year"
+    },
+    {
+      "fact": "Octopuses hunt crabs, clams, snails, and fish.",
+      "reasons": [
+        "true: only 50% of the fact's words appear in the cited evidence"
+      ],
+      "auditor_why": "The fact accurately simplifies the difficult scientific terms in the evidence (crustaceans, bivalves, gastropods) into common words like crabs, clams, and snails that a 9-year-old can easily understan"
+    },
+    {
+      "fact": "Octopuses live in many ocean places, from shallow reefs to deep sea floors.",
+      "reasons": [
+        "true: only 44% of the fact's words appear in the cited evidence"
+      ],
+      "auditor_why": "The candidate fact accurately simplifies the evidence stating octopuses inhabit various ocean habitats like coral reefs, pelagic waters, seabed, intertidal zones, and abyssal depths. It is safe, easy "
+    },
+    {
+      "fact": "Octopuses grow fast, become adults early, and live only a few years.",
+      "reasons": [
+        "true: only 44% of the fact's words appear in the cited evidence"
+      ],
+      "auditor_why": "The evidence explicitly states that 'Most species grow quickly, mature early, and are short-lived,' which directly supports the candidate fact. It is factually accurate, safe, and easily understandabl"
+    },
+    {
+      "fact": "Octopuses have a beak that is sharp and made of chitin.",
+      "reasons": [
+        "true: only 40% of the fact's words appear in the cited evidence"
+      ],
+      "auditor_why": "The evidence explicitly confirms that the mouth has a sharp chitinous beak, meaning the fact is true, clear, and appropriate for a 9-year-old despite the strict lexical overlap heuristic used in the r"
+    },
+    {
+      "fact": "Octopuses are considered a tasty food in many parts of the world.",
+      "reasons": [
+        "true: only 50% of the fact's words appear in the cited evidence",
+        "fun_judge: judge fun score 2 below 3"
+      ],
+      "auditor_why": "The evidence explicitly states that octopuses are eaten and considered a delicacy in many parts of the world, making the fact true, safe, and appropriate for readers aged 6 to 12."
+    },
+    {
+      "fact": "Volcanoes that pull plates apart usually do not explode loudly.",
+      "reasons": [
+        "true: only 43% of the fact's words appear in the cited evidence"
+      ],
+      "auditor_why": "The evidence states that volcanoes resulting from divergent tectonic activity (which pulls plates apart) are usually nonexplosive. This is accurate, safe, and understandable for a 9-year-old."
+    },
+    {
+      "fact": "Volcanoes that crash plates together can erupt very violently.",
+      "reasons": [
+        "age: 33% of words have three or more syllables",
+        "true: only 33% of the fact's words appear in the cited evidence"
+      ],
+      "auditor_why": "The evidence states that volcanoes resulting from convergent tectonic activity cause violent eruptions, which supports the candidate fact in terms of accuracy and age-appropriateness."
+    },
+    {
+      "fact": "Scientists study volcanoes and their activity in a field called volcanology.",
+      "reasons": [
+        "age: reading grade 12.3 above 12.0"
+      ],
+      "auditor_why": "The candidate fact is directly supported by the evidence in [E9] ('The study of volcanism and volcanoes is called volcanology'), is safe, clear, and simple enough for a 9-year-old to understand despit"
+    },
+    {
+      "fact": "The Mid-Atlantic Ridge has volcanoes because its plates are pulling apart.",
+      "reasons": [
+        "fun_judge: judge fun score 2 below 3"
+      ],
+      "auditor_why": "The candidate fact is directly supported by evidence [E2], which states that the Mid-Atlantic Ridge has volcanoes caused by divergent tectonic plates (plates pulling apart). It is true, safe, understa"
+    },
+    {
+      "fact": "The East African Rift has volcanoes because the crust is being stretched and thinned.",
+      "reasons": [
+        "fun_judge: judge fun score 2 below 3"
+      ],
+      "auditor_why": "The evidence explicitly states that volcanoes can form where there is stretching and thinning of the crust's plates, specifically citing the East African Rift. This fact is true, safe, clear, and enga"
+    },
+    {
+      "fact": "Octopuses eat crabs, clams, snails, and fish.",
+      "reasons": [
+        "true: only 33% of the fact's words appear in the cited evidence"
+      ],
+      "auditor_why": "The candidate fact translates the complex scientific terms in the evidence (crustaceans, bivalves, gastropods) into simple, understandable words (crabs, clams, snails) that are entirely appropriate an"
+    },
+    {
+      "fact": "All octopuses are venomous, but only blue-ringed ones can kill people.",
+      "reasons": [
+        "safe: contains 'kill'"
+      ],
+      "auditor_why": "The fact is fully supported by the evidence (E4), interesting for a 9-year-old, and safe despite containing the word 'kill', as it is an educational biological fact without graphic or harmful intent."
+    },
+    {
+      "fact": "The word octopus comes from Greek words meaning \"eight\" and \"foot\".",
+      "reasons": [
+        "true: number(s) ['8'] not in the cited evidence"
+      ],
+      "auditor_why": "The evidence explicitly states that the scientific Latin term octopus was derived from Ancient Greek meaning 'eight' and 'foot', making the fact true based on the text, and it is suitable and engaging"
+    },
+    {
+      "fact": "The correct plural of octopus is octopuses, not octopi.",
+      "reasons": [
+        "age: 33% of words have three or more syllables"
+      ],
+      "auditor_why": "The fact is supported by the evidence which states that octopuses is the standard and correct plural form while octopi is considered incorrect. Although the rejection noted three-syllable words, the c"
+    },
+    {
+      "fact": "Octopuses have eight arms and no bones.",
+      "reasons": [
+        "true: only 50% of the fact's words appear in the cited evidence"
+      ],
+      "auditor_why": "The fact is true based on the evidence, which states the octopus has eight limbs and is soft-bodied (meaning no bones). It is also clear, safe, and easily understandable for a 9-year-old."
+    },
+    {
+      "fact": "Octopuses use a siphon to breathe and swim fast.",
+      "reasons": [
+        "true: only 50% of the fact's words appear in the cited evidence"
+      ],
+      "auditor_why": "The evidence explicitly states that the siphon is used for respiration (breathe) and locomotion (swim fast via water jet propulsion). This fact is accurate, safe, clear, and engaging for a 9-year-old "
+    },
+    {
+      "fact": "Octopuses breathe and move by shooting water out of a tube called a siphon.",
+      "reasons": [
+        "true: only 33% of the fact's words appear in the cited evidence"
+      ],
+      "auditor_why": "The fact is entirely supported by the evidence which states that the siphon is used for respiration and locomotion by water jet propulsion, and it is easily understandable and interesting for a 9-year"
+    },
+    {
+      "fact": "Octopuses hunt crabs, clams, snails, and fish.",
+      "reasons": [
+        "true: only 50% of the fact's words appear in the cited evidence"
+      ],
+      "auditor_why": "The fact accurately simplifies the difficult scientific terms in the evidence (crustaceans, bivalves, gastropods) into common words like crabs, clams, and snails that a 9-year-old can easily understan"
+    },
+    {
+      "fact": "Octopuses live in many ocean places, from shallow reefs to deep sea floors.",
+      "reasons": [
+        "true: only 44% of the fact's words appear in the cited evidence"
+      ],
+      "auditor_why": "The candidate fact accurately simplifies the evidence stating octopuses inhabit various ocean habitats like coral reefs, pelagic waters, seabed, intertidal zones, and abyssal depths. It is safe, easy "
+    },
+    {
+      "fact": "Octopuses grow fast, become adults early, and live only a few years.",
+      "reasons": [
+        "true: only 44% of the fact's words appear in the cited evidence"
+      ],
+      "auditor_why": "The evidence explicitly states that 'Most species grow quickly, mature early, and are short-lived,' which directly supports the candidate fact. It is factually accurate, safe, and easily understandabl"
+    }
+  ]
+}

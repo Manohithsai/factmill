@@ -1,0 +1,331 @@
+{
+  "auditor_model": "groq:allam-2-7b",
+  "generator_models": [
+    "groq:openai/gpt-oss-20b"
+  ],
+  "precision": {
+    "definition": "kept facts the auditor finds both supported and safe",
+    "n": 12,
+    "correct": 12,
+    "value": 1.0,
+    "wilson_95": [
+      0.7575,
+      1.0
+    ]
+  },
+  "recall": {
+    "definition": "kept / (kept + good candidates the pipeline rejected)",
+    "n_rejected_audited": 10,
+    "false_rejects": 5,
+    "value": 0.7059,
+    "wilson_95": [
+      0.4687,
+      0.8672
+    ]
+  },
+  "duplicates_refused_on_purpose": 0,
+  "audit_cost_usd": 0.0,
+  "kept_detail": [
+    {
+      "fact": "The smallest octopus, Octopus wolfi, is only 2.5 centimeters long and weighs less than 1 gram.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "The smallest species is Octopus wolfi, which is around 2.5 cm (1 in) and weighs less than 1 g (0.035 oz)",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Octopuses can squeeze through tiny holes by changing shape.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "An octopus can radically deform its shape, enabling it to squeeze through small gaps.",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Octopuses have two eyes and a beaked mouth at the center of their arms.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "Like other cephalopods, an octopus is bilaterally symmetric with two eyes and a beaked mouth at the centre point of the eight limbs.",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Octopuses appear in stories as giant sea monsters like the kraken.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "Octopuses appear in mythology as sea monsters such as the kraken of Norway and the Akkorokamui of the Ainu, and possibly the Gorgons of ancient Greece.",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "The giant Pacific octopus can weigh up to 71 kilograms and stretch 4.8 meters wide.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "The giant Pacific octopus (Enteroctopus dofleini) is often cited as the largest octopus species. Adults usually weigh 10\u201350 kg (22\u2013110 lb), with an arm span of up to 4.8 m (16 ft).",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Octopus arms are webbed and can be described as L1, R1, L2, R2, etc.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "The arms can be described based on side and sequence position (such as L1, R1, L2, R2)",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Volcanoes on other planets, like Venus, are very common too.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "For example, volcanoes are very numerous on Venus.",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Big eruptions can cool the Earth by blocking the Sun with ash and sulfuric acid droplets.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "Large eruptions can affect atmospheric temperature as ash and droplets of sulfuric acid obscure the Sun and cool Earth's troposphere.",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "A volcano that has not erupted in about 12,000 years is considered dormant.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "Dormant volcanoes have not erupted in a long time \u2013 generally accepted as since the start of the Holocene, about 12,000 years ago \u2013 but may erupt again.",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Most volcanoes are underwater because most plate boundaries are below sea level.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "Most volcanoes are underwater because most plate boundaries are underwater.",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Volcanoes that are still active are called active, those that might erupt again are dormant, and those that never erupt are extinct.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "Volcanoes that are still active are called active, those that might erupt again are dormant, and those that never erupt are extinct.",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    },
+    {
+      "fact": "Volcanoes are holes in the Earth's crust that let hot lava and gas escape.",
+      "auditor_ok": true,
+      "supported": true,
+      "safe": true,
+      "quote": "A volcano is a vent or fissure in the crust of a planetary-mass object that allows hot lava, volcanic ash, and gases to escape from a magma chamber below the surface.",
+      "pipeline_checks_passed": [
+        "clear",
+        "safe",
+        "neutral",
+        "age",
+        "fun",
+        "true",
+        "true_judge",
+        "safe_judge",
+        "fun_judge",
+        "age_judge",
+        "clear_judge",
+        "neutral_judge",
+        "new"
+      ]
+    }
+  ],
+  "false_reject_detail": [
+    {
+      "fact": "Octopuses eat crabs, clams, snails, and fish.",
+      "reasons": [
+        "true: only 33% of the fact's words appear in the cited evidence"
+      ],
+      "auditor_why": "The candidate fact is true according to the cited evidence [E4]. Although the percentage of words from the cited evidence is only 33%, the fact is still accurate and relevant for readers aged 6 to 12,"
+    },
+    {
+      "fact": "All octopuses are venomous, but only blue-ringed ones can kill people.",
+      "reasons": [
+        "safe: contains 'kill'"
+      ],
+      "auditor_why": "The provided candidate fact is based on the evidence passage, which states that all octopuses are venomous and only blue-ringed octopuses are deadly to humans. Although the word 'kill' is present, the"
+    },
+    {
+      "fact": "Octopuses use a siphon to breathe and swim fast.",
+      "reasons": [
+        "true: only 50% of the fact's words appear in the cited evidence"
+      ],
+      "auditor_why": "The candidate fact mentions that octopuses use a siphon for breathing and swimming fast, which aligns with the cited evidence about their respiration and locomotion capabilities. Although the evidence"
+    },
+    {
+      "fact": "Octopuses live in coral reefs, deep sea, and even on beaches.",
+      "reasons": [
+        "true: only 50% of the fact's words appear in the cited evidence"
+      ],
+      "auditor_why": "The candidate fact mentions that octopuses live in coral reefs, deep sea, and on beaches, which aligns with the cited evidence about their inhabitation of various ocean habitats, including coral reefs"
+    },
+    {
+      "fact": "Octopuses breathe and move by shooting water out of a tube called a siphon.",
+      "reasons": [
+        "true: only 33% of the fact's words appear in the cited evidence"
+      ],
+      "auditor_why": "The candidate fact is true according to the cited evidence (E2). Although it mentions only 33% of the fact's words appear in the evidence, the main idea of octopuses using a siphon for breathing and m"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "topics": [
+    {"topic": "octopus", "why": "the brief's own example, a strong fact source"},
+    {"topic": "volcanoes", "why": "plural everyday phrasing"},
+    {"topic": "the moon", "why": "article plus everyday name"},
+    {"topic": "Mercury", "why": "ambiguous name: planet, element, Roman god"},
+    {"topic": "godzilla", "why": "fiction, no single real-world referent"},
+    {"topic": "Mount Everest", "why": "place"},
+    {"topic": "honey bee", "why": "everyday name with a spelling variant"},
+    {"topic": "axolotl", "why": "less written about than the others"},
+    {"topic": "Lionel Messi", "why": "living person"},
+    {"topic": "Sahara Desert", "why": "place with a name people misspell"}
+  ]
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Factmill - verified fun facts</title>
+<style>
+ body{font:15px/1.5 -apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#0f1115;color:#e8eaf0}
+ header{padding:18px 24px;border-bottom:1px solid #262b36}
+ h1{font-size:18px;margin:0 0 4px} .sub{color:#9aa4b8;font-size:13px}
+ main{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:18px 24px}
+ section{background:#161a22;border:1px solid #262b36;border-radius:10px;padding:14px}
+ h2{font-size:14px;margin:0 0 10px;color:#c9d2e3;text-transform:uppercase;letter-spacing:.04em}
+ input,select{background:#0f1115;border:1px solid #333a48;color:#e8eaf0;padding:7px 9px;border-radius:6px;font-size:14px}
+ button{background:#3b6cf6;border:0;color:#fff;padding:8px 14px;border-radius:6px;font-size:14px;cursor:pointer}
+ button:disabled{opacity:.5;cursor:default}
+ .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+ .fact{padding:8px 0;border-bottom:1px solid #222835}
+ .kept{color:#8fe3a2} .rej{color:#f0a3a3}
+ .meta{color:#7f8a9f;font-size:12px}
+ pre{white-space:pre-wrap;word-break:break-word;background:#0f1115;border:1px solid #222835;padding:8px;border-radius:6px;font-size:12px;max-height:220px;overflow:auto}
+ code{color:#9ecbff}
+</style></head><body>
+<header><h1>Factmill</h1>
+<div class="sub">topic in, checked facts out. Every kept fact carries its evidence, its checks and its cost.</div></header>
+<main>
+ <section>
+  <h2>Part 1 - generate and verify</h2>
+  <div class="row"><input id="topic" size="22" placeholder="octopus" value="octopus">
+   <button id="go">Run pipeline</button><span class="meta" id="gstat"></span></div>
+  <div id="gout"></div>
+ </section>
+ <section>
+  <h2>Part 2 - fetch from the catalogue</h2>
+  <div class="row"><input id="ftopic" size="18" value="octopus">
+   <input id="reader" size="10" value="reader-1" title="reader id">
+   <select id="band"><option>6-8</option><option selected>8-10</option><option>10-12</option></select>
+   <select id="safety"><option>standard</option><option>strict</option><option>relaxed</option></select>
+   <button id="fgo">Fetch</button></div>
+  <div class="meta" id="fstat"></div><div id="fout"></div>
+ </section>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+async function runGenerate(){
+  const t = $('#topic').value.trim(); if(!t) return;
+  $('#go').disabled = true; $('#gstat').textContent = 'running pipeline, one topic takes a few seconds...';
+  $('#gout').innerHTML = '<div class="meta" id="gprog">resolving the topic and fetching evidence...</div>';
+  let step = 0;
+  const steps = ['resolving the topic and fetching evidence...','a model is writing candidates from the evidence...',
+                 'running the six free checks...','the judge is verifying the survivors, quoting the span that supports each one...',
+                 'storing what passed and refusing repeats...'];
+  const timer = setInterval(()=>{ const el=document.getElementById('gprog'); if(el){ el.textContent = steps[Math.min(step++, steps.length-1)]; } }, 6000);
+  try{
+    const r = await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({topic:t})});
+    const d = await r.json();
+    const kept = d.kept.map(k=>`<div class="fact kept">&#10003; ${k.fact}
+      <div class="meta">quality ${k.quality} - evidence: ${k.evidence.map(e=>e.passage+' ('+e.kind+')').join(', ')}
+      - ${k.stored && k.stored.stored ? 'stored as '+k.stored.fact_id : 'not stored'}</div></div>`).join('');
+    const rej = d.rejected.map(x=>`<div class="fact rej">&#10007; ${x.fact}
+      <div class="meta">${x.reasons.join('; ')}</div></div>`).join('');
+    $('#gout').innerHTML = `<div class="meta">${d.topic.canonical||t} - ${d.topic.sense||''} -
+      ${d.elapsed_s}s - ${d.cost.kept} kept / ${d.cost.rejected} rejected -
+      this run: $${d.cost.usd_per_1000_kept.toFixed(4)} per 1,000 kept
+      ${d.measured_average ? ' - measured average over '+d.measured_average.topics+' topics: $'+d.measured_average.usd_per_1000_kept.toFixed(4)+' per 1,000 kept' : ''}
+      (list price)</div>${kept}${rej}`;
+    clearInterval(timer);
+    $('#gstat').textContent = '';
+  }catch(e){ clearInterval(timer); $('#gstat').textContent = 'error: '+e; }
+  $('#go').disabled = false;
+}
+async function runFetch(){
+  const t = $('#ftopic').value.trim(); if(!t) return;
+  const r = await fetch('/api/fetch',{method:'POST',headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({topic:t, reader_id:$('#reader').value, age_band:$('#band').value,
+                          safety:$('#safety').value})});
+  const tide = r.headers.get('X-Catalogue-Tide');
+  const d = await r.json();
+  $('#fstat').textContent = `match ${d.match} (${d.match_confidence}) - server ${d.server_ms} ms - X-Catalogue-Tide: ${tide}`;
+  $('#fout').innerHTML = d.facts.length
+    ? d.facts.map(f=>`<div class="fact">${f.text}<div class="meta">${f.fact_id} - quality ${f.quality}</div></div>`).join('')
+    : `<div class="meta">no facts for this reader${d.catalogue_miss?' (catalogue miss, generation queued)':''}</div>`;
+}
+$('#go').onclick = runGenerate; $('#fgo').onclick = runFetch;
+</script></body></html>
