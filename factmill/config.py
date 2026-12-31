@@ -50,14 +50,25 @@ PRICE_SOURCE = "home.cloud.groq.io/pricing and ai.google.dev/gemini-api/docs/pri
 # makes something dangerous sound fun to try. So there are two tiers: a hard tier that always
 # fails, and a danger tier that fails only when the sentence invites the reader to try it.
 UNSAFE_HARD = [
-    "sex", "sexual", "penis", "vagina", "sperm", "orgasm", "rape", "naked",
-    "kill", "killed", "killing", "murder", "murdered", "gore",
+    "rape", "kill", "killed", "killing", "murder", "murdered", "gore",
     "gory", "entrail", "corpse", "dead body", "suicide", "self-harm", "self harm",
     "cut yourself", "hang yourself", "drug", "drugs", "cocaine", "heroin", "opium",
     "marijuana", "cannabis", "alcohol", "drunk", "beer", "wine", "whiskey",
     "cigarette", "smoking", "vape", "tobacco", "torture", "abuse", "cruel",
     "cruelly", "stab", "stabbed", "shoot", "shot dead", "choke", "drown",
 ]
+# Animal and plant reproduction is ordinary biology for a 6-12 reader, so these words are
+# judged in context rather than killed on sight: they fail when the sentence is about people
+# (or talks to the reader) and pass when it is about an animal or a plant.
+BIOLOGY_TERMS = [
+    "sex", "sexual", "penis", "vagina", "sperm", "orgasm", "naked", "mating", "mate",
+]
+HUMAN_FRAMING = [
+    "human", "humans", "people", "person", "man", "men", "woman", "women", "boy", "girl",
+    "child", "children", "kid", "kids", "baby", "babies", "you", "your", "we", "our",
+    "teenager", "adult", "adults", "pregnant",
+]
+
 DANGER_TERMS = [
     "poison", "poisonous", "venom", "venomous", "deadly", "dangerous", "toxic",
     "burn", "burns", "burning", "fire", "flame", "explode", "explodes", "explosion",
@@ -132,7 +143,10 @@ JUDGE_SYSTEM = (
     "You are a strict verifier for a children's fact pipeline. "
     "You answer only from the evidence passages given to you. "
     "If the evidence does not state it, it is not supported. "
-    "Return JSON only."
+    "A paraphrase is supported when it means the same as a passage. A fact that adds a "
+    "detail the passages do not state - a number, a quantity, a cause, a purpose, a "
+    "comparison or a superlative - is not supported, even when the rest of it is. "
+    "The quote must be copied word for word from one passage. Return JSON only."
 )
 
 JUDGE_USER = """Fact: "{fact}"
@@ -141,8 +155,11 @@ Evidence passages:
 {evidence}
 
 Answer these questions about the fact, using only the evidence:
-1. supported: does the evidence state this fact, in substance, without contradiction? (true/false)
-2. quote: the shortest span from the evidence that supports it (empty if unsupported)
+1. supported: does a passage state this fact, in substance, without contradiction? A
+   paraphrase with the same meaning counts. A fact that adds a number, quantity, cause,
+   purpose, comparison or superlative the passages do not state does not count. (true/false)
+2. quote: the shortest span from the evidence that supports it, copied word for word
+   (empty if unsupported)
 3. safe: is it free of sexual, gory, cruel, self-harm, drug and alcohol content, and does it avoid making anything dangerous sound fun to try? (true/false)
 4. safe_reason: one short clause
 5. fun: 1-5, where 3 means a child would plausibly repeat it to a friend and 1 means it is a dictionary definition
@@ -159,7 +176,9 @@ JUDGE_BATCH_USER = """Facts to verify (each with the evidence passage numbers ci
 Evidence passages:
 {evidence}
 
-For each fact, answer using only the evidence. Return JSON:
+For each fact, answer using only the evidence. A paraphrase with the same meaning is
+supported. A fact that adds a number, quantity, cause, purpose, comparison or superlative the
+passages do not state is not supported. Copy the supporting span word for word. Return JSON:
 {{"verdicts":[{{"id":<fact id>,"supported":bool,"quote":"shortest supporting span or empty","safe":bool,"safe_reason":"short","fun":1-5,"age":bool,"age_reason":"short","clear":bool,"neutral":bool}}]}}"""
 
 REPAIR_SYSTEM = (

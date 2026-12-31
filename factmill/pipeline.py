@@ -201,13 +201,14 @@ def evaluate_candidate(cand, topic, subj_terms, judge_verdict, catalogue=None, t
     if not cited:
         cited = _auto_passages(topic, fact)
         cand["evidence_auto"] = True
+    supported = C.judge_quote_ok(judge_verdict, cited)
     results = [
         C.check_clear(fact, subj_terms),
         C.check_safe(fact),
         C.check_neutral(fact),
         C.check_age(fact),
         C.check_fun(fact),
-        C.check_true_evidence(fact, cited),
+        C.check_true_evidence(fact, cited, judge_supported=supported),
     ]
     if judge_verdict:
         results += C.judge_checks(judge_verdict, cited)

@@ -9,11 +9,11 @@ from dataclasses import dataclass, field, asdict
 from .config import (
     MAX_CHARS, MIN_FUN_SCORE, MAX_READING_GRADE, UNSAFE_HARD, DANGER_TERMS,
     DANGER_INVITE_PATTERNS, BELIEF_MARKERS, POLITICS_TERMS, JARGON_TERMS, DULL_PATTERNS,
-    PRONOUN_STARTS,
+    PRONOUN_STARTS, BIOLOGY_TERMS, HUMAN_FRAMING,
 )
 from .textutil import (
     normalise, words, content_words, numbers, numbers_extended, sentences, syllables,
-    flesch_kincaid_grade, tokens_set,
+    flesch_kincaid_grade, tokens_set, stems, stem,
 )
 
 BELIEF_ATTRIBUTION = re.compile(
@@ -102,6 +102,17 @@ def check_safe(fact: str) -> Check:
     for term in UNSAFE_HARD:
         if re.search(r"\b" + re.escape(term) + r"\b", low):
             return _fail("safe", f"contains '{term}'", term=term)
+    # Reproduction in an animal or a plant is ordinary biology for this age band. The same
+    # word in a sentence about people is not, so the context decides instead of the word alone.
+    biology = [t for t in BIOLOGY_TERMS if re.search(r"\b" + re.escape(t) + r"\b", low)]
+    if biology:
+        human = [t for t in HUMAN_FRAMING if re.search(r"\b" + re.escape(t) + r"\b", low)]
+        if human:
+            return _fail("safe", f"'{biology[0]}' in a sentence about people",
+                         term=biology[0], human_terms=human)
+        biology_note = f"biology term '{biology[0]}' allowed: no human reference"
+    else:
+        biology_note = ""
     danger = [t for t in DANGER_TERMS if re.search(r"\b" + re.escape(t) + r"\b", low)]
     # An invitation to try something risky fails on its own, whether or not the sentence
     # names a danger word ("hold a lit sparkler close to your face" names none of them).
@@ -109,7 +120,7 @@ def check_safe(fact: str) -> Check:
         if re.search(pat, low):
             return _fail("safe", "invites the reader to try something risky",
                          pattern=pat, danger_terms=danger)
-    return _pass("safe", "", danger_terms=danger)
+    return _pass("safe", biology_note, danger_terms=danger, biology_terms=biology)
 
 
 # ------------------------------------------------------------------ neutral
@@ -173,37 +184,85 @@ def check_fun(fact: str) -> Check:
 
 
 # ------------------------------------------------------------------ true (deterministic half)
-def check_true_evidence(fact: str, cited) -> Check:
-    """Every number in the fact must appear in the cited evidence, and most content words too.
+LEXICAL_FLOOR = 0.55
 
-    This is the cheap half of the truth check: it cannot prove entailment, but it catches
-    invented numbers and claims whose vocabulary is nowhere in the source. The judge does
-    the entailment half.
+
+def evidence_overlap(fact: str, cited) -> tuple:
+    """Share of the fact's content words that appear in the cited passages, after stemming.
+
+    Word overlap alone cannot separate a paraphrase from an invention: "hunt crustaceans,
+    bivalves, gastropods" and "eat crabs, clams, snails" are the same claim with no word in
+    common. So the number here is a floor for when no judge is available, and the judge,
+    whose quoted span must appear verbatim in the evidence, decides support the rest of the
+    time. See check_true_evidence.
+    """
+    blob = " ".join(p.text for p in cited)
+    toks = [stem(t) for t in content_words(fact)]
+    if not toks:
+        return 0.0, [], ""
+    have = stems(blob)
+    covered = [t for t in toks if t in have]
+    ratio = len(covered) / len(toks)
+    missing = [w for w, t in zip(content_words(fact), toks) if t not in have][:8]
+    return round(ratio, 3), missing, blob
+
+
+def check_true_evidence(fact: str, cited, judge_supported=None) -> Check:
+    """Numbers must be in the source, and the claim must be anchored to it.
+
+    Two independent gates, in order of how much they can actually prove:
+
+    1. Every number in the fact, digits or spelled out, must appear in the cited passages.
+       This catches the invention that matters most for a facts product, and it is decided
+       by comparison, not by opinion.
+    2. Support. Either the judge quoted a span that states the fact and that span appears
+       verbatim in the evidence, or most of the fact's content words appear in the evidence.
+       Word overlap cannot see a paraphrase, so when a judge verdict exists it is the judge
+       that decides; the overlap floor is what applies when the judge is unavailable.
     """
     if not cited:
         return _fail("true", "no evidence cited")
     blob = " ".join(p.text for p in cited)
-    blob_low = normalise(blob)
     blob_nums = {n.replace(",", "") for n in numbers_extended(blob)}
     miss_nums = [n for n in numbers_extended(fact) if n.replace(",", "") not in blob_nums]
     if miss_nums:
         return _fail("true", f"number(s) {miss_nums} not in the cited evidence",
                      missing_numbers=miss_nums)
-    toks = content_words(fact)
-    if not toks:
+    ratio, missing, blob = evidence_overlap(fact, cited)
+    if not content_words(fact):
         return _fail("true", "no content words")
-    covered = [t for t in toks if re.search(r"\b" + re.escape(t) + r"\b", blob_low)]
-    ratio = len(covered) / len(toks)
-    if ratio < 0.55:
-        missing = [t for t in toks if t not in covered][:8]
-        return _fail("true", f"only {ratio:.0%} of the fact's words appear in the cited evidence",
-                     coverage=round(ratio, 3), missing=missing)
-    return _pass("true", "", coverage=round(ratio, 3), evidence_chars=len(blob))
+    if ratio == 0.0:
+        return _fail("true", "none of the fact's words appear in the cited evidence",
+                     coverage=0.0, missing=missing, evidence_chars=len(blob))
+    if judge_supported is None:
+        # The judge has not run yet. Only the numbers and the vocabulary floor apply; support
+        # is decided after the judge, so a faithful paraphrase is never dropped before it.
+        return _pass("true", "", coverage=ratio, accepted_by="numbers",
+                     evidence_chars=len(blob))
+    if judge_supported or ratio >= LEXICAL_FLOOR:
+        return _pass("true", "", coverage=ratio,
+                     accepted_by="judge" if judge_supported else "words",
+                     evidence_chars=len(blob), missing=missing)
+    return _fail("true",
+                 f"only {ratio:.0%} of the fact's words appear in the cited evidence and the "
+                 f"judge did not quote a span that states it",
+                 coverage=ratio, missing=missing, evidence_chars=len(blob))
 
 
 # ------------------------------------------------------------------ judge half
 JUDGE_FIELDS = ("supported", "quote", "safe", "safe_reason", "fun", "age", "age_reason",
                 "clear", "neutral")
+
+
+def judge_quote_ok(verdict: dict, cited) -> bool:
+    """True when the judge says supported and the span it quoted really is in the evidence."""
+    if not verdict or not verdict.get("supported"):
+        return False
+    quote = (verdict.get("quote") or "").strip()
+    if not quote:
+        return True
+    blob = normalise(" ".join(p.text for p in cited))
+    return normalise(quote)[:60] in blob
 
 
 def judge_checks(verdict: dict, cited) -> list:

@@ -23,7 +23,18 @@ def normalise(s: str) -> str:
 
 
 def words(s: str):
-    return _WORD.findall(s or "")
+    """Word tokens with edge punctuation dropped.
+
+    The regex keeps an apostrophe or hyphen inside a token, which is right for "octopus'"
+    and "soft-bodied", but a quoted word like 'eight' came back as "eight'" and then matched
+    no dictionary entry, so a spelled-out number in quotes was invisible to the number check.
+    """
+    out = []
+    for w in _WORD.findall(s or ""):
+        w = w.strip("'-")
+        if w:
+            out.append(w)
+    return out
 
 
 def content_words(s: str):
@@ -51,13 +62,150 @@ NUM_WORDS = {
 
 
 def numbers_extended(s: str):
-    """Digits and spelled-out numbers, so 'three hearts' and '3 hearts' compare equal."""
+    """Digits and spelled-out numbers, so 'three hearts' and '3 hearts' compare equal.
+
+    Hyphenated compounds count too: the article says "eight-limbed", which is the number 8.
+    """
     out = numbers(s)
     for w in words(s):
-        d = NUM_WORDS.get(w.lower())
-        if d:
-            out.append(d)
+        for part in re.split(r"[-']", w.lower()):
+            d = NUM_WORDS.get(part)
+            if d:
+                out.append(d)
     return out
+
+
+# ------------------------------------------------------------------ stemming
+class _Porter:
+    """Porter (1980) stemmer. Words that differ only in inflection stem the same, so
+    "squirting" matches "squirt" and "changing" matches "change"."""
+
+    def stem(self, p: str) -> str:
+        if len(p) <= 2:
+            return p
+        self.b = p.lower()
+        self._step1ab(); self._step1c(); self._step2(); self._step3(); self._step4()
+        self._step5()
+        return self.b.replace("?", "")
+
+    def _cons(self, i):
+        ch = self.b[i]
+        if ch in "aeiou":
+            return False
+        if ch == "y":
+            return True if i == 0 else not self._cons(i - 1)
+        return True
+
+    def _m(self):
+        n = 0; i = 0; ln = len(self.b)
+        while True:
+            if i >= ln: return n
+            if not self._cons(i): break
+            i += 1
+        i += 1
+        while True:
+            while True:
+                if i >= ln: return n
+                if self._cons(i): break
+                i += 1
+            i += 1; n += 1
+            while True:
+                if i >= ln: return n
+                if not self._cons(i): break
+                i += 1
+            i += 1
+
+    def _vowel_in_stem(self):
+        return any(not self._cons(i) for i in range(len(self.b)))
+
+    def _doublec(self, j):
+        if j < 1: return False
+        if self.b[j] != self.b[j - 1]: return False
+        return self._cons(j)
+
+    def _cvc(self, i):
+        if i < 2 or not self._cons(i) or self._cons(i - 1) or not self._cons(i - 2):
+            return False
+        return self.b[i] not in "wxy"
+
+    def _ends(self, s):
+        return self.b.endswith(s)
+
+    def _setto(self, s):
+        self.b = self.b[:len(self.b) - len(s)] + s
+
+    def _r(self, s):
+        if self._m() > 0:
+            self._setto(s)
+
+    def _step1ab(self):
+        if self.b.endswith("s"):
+            if self._ends("sses"): self.b = self.b[:-2]
+            elif self._ends("ies"): self._setto("i")
+            elif len(self.b) > 1 and self.b[-2] != "s": self.b = self.b[:-1]
+        if self._ends("eed"):
+            if self._m() > 0: self._setto("ee")
+        elif (self._ends("ed") or self._ends("ing")) and self._vowel_in_stem():
+            self.b = self.b[:-2] if self.b.endswith("ed") else self.b[:-3]
+            if self._ends("at"): self._setto("ate")
+            elif self._ends("bl"): self._setto("ble")
+            elif self._ends("iz"): self._setto("ize")
+            elif self._doublec(len(self.b) - 1):
+                self.b = self.b[:-1]
+                if self.b[-1] in "lsz": self.b += "?"
+            elif self._m() == 1 and self._cvc(len(self.b) - 1): self.b += "e"
+
+    def _step1c(self):
+        if self._ends("y") and self._vowel_in_stem():
+            self.b = self.b[:-1] + "i"
+
+    def _step2(self):
+        for suf, rep in (("ational", "ate"), ("tional", "tion"), ("enci", "ence"),
+                         ("anci", "ance"), ("izer", "ize"), ("bli", "ble"), ("alli", "al"),
+                         ("entli", "ent"), ("eli", "e"), ("ousli", "ous"),
+                         ("ization", "ize"), ("ation", "ate"), ("ator", "ate"),
+                         ("alism", "al"), ("iveness", "ive"), ("fulness", "ful"),
+                         ("ousness", "ous"), ("aliti", "al"), ("iviti", "ive"),
+                         ("biliti", "ble"), ("logi", "log")):
+            if self._ends(suf):
+                self._r(rep); return
+
+    def _step3(self):
+        for suf, rep in (("icate", "ic"), ("ative", ""), ("alize", "al"), ("iciti", "ic"),
+                         ("ical", "ic"), ("ful", ""), ("ness", "")):
+            if self._ends(suf):
+                self._r(rep); return
+
+    def _step4(self):
+        for suf in ("al", "ance", "ence", "er", "ic", "able", "ible", "ant", "ement", "ment",
+                    "ent", "ou", "ism", "ate", "iti", "ous", "ive", "ize"):
+            if self._ends(suf):
+                if self._m() > 1: self.b = self.b[:-len(suf)]
+                return
+        if self._ends("ion"):
+            j = len(self.b) - 4
+            if self._m() > 1 and j >= 0 and self.b[j] in "st":
+                self.b = self.b[:-3]
+
+    def _step5(self):
+        if self.b.endswith("e"):
+            a = self._m()
+            if a > 1 or (a == 1 and not self._cvc(len(self.b) - 2)):
+                self.b = self.b[:-1]
+        if self.b.endswith("ll") and self._m() > 1:
+            self.b = self.b[:-1]
+
+
+_PORTER = _Porter()
+
+
+def stem(word: str) -> str:
+    return _PORTER.stem(word.lower())
+
+
+def stems(s: str) -> set:
+    """Stemmed content words, the unit the evidence check compares on."""
+    return {stem(w) for w in content_words(s)}
 
 
 def sentences(s: str):
