@@ -143,7 +143,7 @@ def takedown(fact_id: str, reason: str = "operator request"):
 
 @app.get("/design-note")
 def design_note():
-    """The four page design note, served from the deployed app so a reviewer can open it."""
+    """The three page design note, served from the deployed app so a reviewer can open it."""
     from fastapi.responses import FileResponse
     return FileResponse(ROOT / "docs" / "design-note.pdf", media_type="application/pdf")
 
