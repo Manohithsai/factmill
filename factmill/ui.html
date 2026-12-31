@@ -51,6 +51,10 @@ async function runGenerate(){
     const r = await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},
       body: JSON.stringify({topic:t})});
     const d = await r.json();
+    const held = (d.existing && d.existing.count)
+      ? `<div class="fact kept" style="opacity:.75">The catalogue already holds ${d.existing.count} fact${d.existing.count===1?'':'s'} for this topic, and the run below adds new ones:<br>${d.existing.facts.slice(0,4).map(f=>'&middot; '+f).join('<br>')}</div>` : '';
+    const dup = (d.already_held && d.already_held.count)
+      ? `<div class="fact" style="opacity:.6">${d.already_held.count} candidate${d.already_held.count===1?'':'s'} were facts the catalogue already had; a repeat is refused, not lost.</div>` : '';
     const kept = d.kept.map(k=>`<div class="fact kept">&#10003; ${k.fact}
       <div class="meta">quality ${k.quality} - evidence: ${k.evidence.map(e=>e.passage+' ('+e.kind+')').join(', ')}
       - ${k.stored && k.stored.stored ? 'stored as '+k.stored.fact_id : 'not stored'}</div></div>`).join('');
@@ -60,7 +64,7 @@ async function runGenerate(){
       ${d.elapsed_s}s - ${d.cost.kept} kept / ${d.cost.rejected} rejected -
       this run: $${d.cost.usd_per_1000_kept.toFixed(4)} per 1,000 kept
       ${d.measured_average ? ' - measured average over '+d.measured_average.topics+' topics: $'+d.measured_average.usd_per_1000_kept.toFixed(4)+' per 1,000 kept' : ''}
-      (list price)</div>${kept}${rej}`;
+      (list price)</div>${held}${kept}${dup}${rej}`;
     clearInterval(timer);
     $('#gstat').textContent = '';
   }catch(e){ clearInterval(timer); $('#gstat').textContent = 'error: '+e; }

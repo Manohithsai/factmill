@@ -117,15 +117,24 @@ async def fetch_lean(request: Request):
 def generate(req: GenerateReq):
     model = req.model or DEFAULT_MODEL
     judge = JUDGE_MODEL
+    # What the catalogue already holds for this topic. A topic that is already covered answers
+    # with those facts and then adds new ones; a repeat is not a failure and is not shown as one.
+    before = CAT.fetch(req.topic, "catalogue", "8-10", "standard", 10)
     run = pipeline.run_topic(req.topic, model, judge, catalogue=CAT,
                              candidates=req.candidates)
     _stats["generated"] += 1
+    repeats = [r for r in run.rejected if any(x.startswith("new:") for x in r.get("reasons", []))]
+    failed = [r for r in run.rejected if not any(x.startswith("new:") for x in r.get("reasons", []))]
     return _with_tide({
         "run_id": run.run_id, "topic": run.topic, "notes": run.notes,
         "elapsed_s": run.elapsed_s, "cost": run.cost_summary(),
+        "existing": {"count": before.get("count", 0),
+                     "facts": [f["fact"] for f in before.get("facts", [])]},
         "kept": [{"fact": k["fact"], "quality": k["quality"], "evidence": k["evidence"][:2],
                   "stored": k.get("stored")} for k in run.kept],
-        "rejected": [{"fact": r["fact"], "reasons": r["reasons"]} for r in run.rejected],
+        "rejected": [{"fact": r["fact"], "reasons": r["reasons"]} for r in failed],
+        "already_held": {"count": len(repeats),
+                         "facts": [r["fact"] for r in repeats]},
         "model": model, "judge_model": judge,
         "measured_average": _measured_average(),
     })
