@@ -123,6 +123,8 @@ Four auditor responses came back empty and are counted for neither side, so the 
 | gemini:gemini-flash-lite-latest | 37 | 55 | 67% | $0.0000 | 1168 ms |
 | groq:qwen/qwen3.8-27b | 25 | 29 | 86% | $0.0000 | 6484 ms |
 
+**Which I would use:** gpt-oss-20b. It keeps 68% of candidates at $0.0326 per 1,000 kept. gpt-oss-120b keeps 74%, which is 6 points more for 2.7 times the cost per kept fact; qwen3.8-27b keeps the most (86%) but is the slowest at 6.5 s a call and failed 7 calls; Gemini Flash-Lite is free on its tier at 67% and 1.2 s a call. The judge runs on a free tier, so the whole bill is the generator's tokens.
+
 **Fetch latency under load** (`deliverables/loadtest.json`)
 
 30,000 requests at concurrency 48 against the running prototype on one core: 822 requests a second, p50 0.5 ms and p99 18.8 ms server-side, zero errors, tide header on 30,000 of 30,000 responses. The brief asks for 2,000 a second at p99 under 50 ms, so the latency half is met with room and the throughput half needs about three cores at this per-request cost.
@@ -132,8 +134,8 @@ The first version of the prototype measured 59 ms at the median and 117 ms at p9
 ## What does not work yet
 
 - Recall is about 73%. The checks are conservative: reading age, the support rule and the judge's surprise threshold each reject facts a human would keep. Word overlap cannot tell a paraphrase from an invention, so support is decided by the judge's quoted span, and the judge errs strict: "hunt crustaceans, bivalves, gastropods" against "eat crabs, clams, snails" is refused.
-- Two topics, "the moon" and "Lionel Messi", produced no candidates on the first generator: it returned empty output twice in a row. Retried with a stronger model they produced 10 kept facts each, so that was a generator failure rather than a judgement. Zero facts is still the right answer for a topic with no good facts, and the pipeline returns it without padding.
-- The judge is a model, so it has blind spots, and the strongest independent auditor available on free tiers (Gemini 3 Flash preview) returned empty verdicts, so the audit sample is small.
+- A living person is the thinnest topic: Lionel Messi kept 5 of 14 candidates. Most claims about him are either not stated in the article or too dull to pass the surprise threshold, and the pipeline returns five rather than padding to ten.
+- The judge is a model, so it has blind spots. Two auditors from different families disagree on 4 of 41 kept facts (all of them about octopus reproduction or two specific octopus facts), and a handful of auditor calls return nothing parseable, so the audit sample is limited to what came back.
 - Dedupe scans the topic's own bucket. Fine at 50 facts a topic, wrong at 50,000: that needs locality-sensitive hashing.
 - Reading age uses the share of three-syllable words plus a hand-curated jargon list. It is a proxy, tuned on this corpus.
 - English, prose evidence only. No tables, images or non-English articles.
