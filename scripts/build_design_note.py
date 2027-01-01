@@ -40,10 +40,10 @@ H1 = ParagraphStyle("h1", parent=ss["Title"], fontName="Helvetica-Bold", fontSiz
                     leading=17, spaceAfter=1, alignment=0, textColor=colors.HexColor("#141a26"))
 SUB = ParagraphStyle("sub", fontName="Helvetica", fontSize=8.6, leading=11,
                      textColor=colors.HexColor("#4a5568"), spaceAfter=6)
-H2 = ParagraphStyle("h2", fontName="Helvetica-Bold", fontSize=10.2, leading=12.4,
-                    spaceBefore=7, spaceAfter=2.6, textColor=colors.HexColor("#1b2333"))
-BODY = ParagraphStyle("body", fontName="Helvetica", fontSize=8.35, leading=10.5,
-                      alignment=TA_JUSTIFY, spaceAfter=3.4, textColor=colors.HexColor("#1b2333"))
+H2 = ParagraphStyle("h2", fontName="Helvetica-Bold", fontSize=10.2, leading=12.2,
+                    spaceBefore=5.5, spaceAfter=2.2, textColor=colors.HexColor("#1b2333"))
+BODY = ParagraphStyle("body", fontName="Helvetica", fontSize=8.35, leading=10.2,
+                      alignment=TA_JUSTIFY, spaceAfter=2.8, textColor=colors.HexColor("#1b2333"))
 BULLET = ParagraphStyle("bullet", parent=BODY, leftIndent=8, bulletIndent=1, spaceAfter=1.6)
 SMALL = ParagraphStyle("small", fontName="Helvetica", fontSize=7.2, leading=9,
                        textColor=colors.HexColor("#3c4658"))
@@ -144,7 +144,7 @@ def build():
     diag = DOCS / "diagram.png"
     if diag.exists():
         story.append(Spacer(1, 2))
-        story.append(Image(str(diag), width=168 * mm, height=126 * mm))
+        story.append(Image(str(diag), width=150 * mm, height=112.5 * mm))
         story.append(P("Figure 1. Part 1 above, Part 2 below.", SMALL))
 
     story.append(P("Part 2: store and fetch", H2))
@@ -240,16 +240,27 @@ def build():
                          b.get("failed_calls", 0)])
         story.append(P("Part 3: model benchmark", H2))
         story.append(table(rows, [46 * mm, 14 * mm, 16 * mm, 18 * mm, 22 * mm, 20 * mm, 22 * mm]))
-        best = max(BENCH, key=lambda b: (b["kept"], -(b.get("usd_per_1000_kept") or 9e9)))
+        def pick(*needles):
+            return next((b for b in BENCH if any(n in b["model"] for n in needles)), None)
+        chosen = pick("20b") or max(BENCH, key=lambda b: b["kept"])
+        alt, slow, gem = pick("120b"), pick("qwen"), pick("gemini")
+        ratio = ""
+        if alt and chosen.get("usd_per_1000_kept"):
+            ratio = (f"gpt-oss-120b keeps more ({alt['keep_rate']:.0%} against "
+                     f"{chosen['keep_rate']:.0%}) but costs {alt['usd_per_1000_kept'] / chosen['usd_per_1000_kept']:.1f} "
+                     f"times as much per kept fact")
         story.append(P(f"Same topics, same evidence, same judge for every row, so the differences are the "
-                       f"model's. The pick is <b>{best['model']}</b>: {best['kept']} kept facts from "
-                       f"{best['candidates']} candidates at {money(best.get('usd_per_1000_kept'))} per 1,000 "
-                       f"and a median {best.get('median_latency_ms')} ms per call. gpt-oss-120b converts a "
-                       f"little better (48% against 44%) but costs nearly three times as much per kept fact, "
-                       f"and qwen3.8-27b could not finish on the free tier at all: nine of its calls were "
-                       f"rate limited. Gemini Flash-Lite is the slowest and, on this evidence, the most "
-                       f"expensive per kept fact. A cheap judge keeps the total down; the auditor for the "
-                       f"evaluation is a third family on purpose.", BODY))
+                       f"model's. I would ship <b>{chosen['model']}</b>: {chosen['kept']} kept facts from "
+                       f"{chosen['candidates']} candidates at {money(chosen.get('usd_per_1000_kept'))} per "
+                       f"1,000 kept, median {chosen.get('median_latency_ms')} ms a call. "
+                       f"{ratio.capitalize() + '. ' if ratio else ''}"
+                       f"Gemini Flash-Lite keeps {gem['keep_rate']:.0%} at no charge on its free tier and "
+                       f"takes {gem.get('median_latency_ms')} ms a call; qwen3.8-27b keeps the highest share "
+                       f"({slow['keep_rate']:.0%}) but is the slowest at {slow.get('median_latency_ms')} ms "
+                       f"and failed {slow.get('failed_calls', 0)} calls. The judge runs on a free tier, so "
+                       f"the whole bill is the generator's tokens: {sum(r['cost']['prompt_tokens'] for r in RUN):,} "
+                       f"prompt and {sum(r['cost']['completion_tokens'] for r in RUN):,} completion tokens for "
+                       f"the ten topics. A third family audits the evaluation on purpose.", BODY))
     else:
         story.append(P("Part 3: model benchmark", H2))
         story.append(P("Benchmark not run yet in this build; the table lands here from "
@@ -318,6 +329,10 @@ def build():
         "English only, prose evidence only. Tables, images and non-English articles are not used.",
     ]:
         story.append(Paragraph(b, BULLET, bulletText="\u2022"))
+    story.append(P(
+        "What I would do next, in the order the audit supports: replace the lexical floor with an "
+        "entailment model calibrated on the auditor's labels, and shard the catalogue index by topic "
+        "so 2,000 a second stops being arithmetic.", BODY))
 
     doc = SimpleDocTemplate(str(DOCS / "design-note.pdf"), pagesize=A4,
                             leftMargin=15 * mm, rightMargin=15 * mm, topMargin=12 * mm,
