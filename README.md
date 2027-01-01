@@ -33,7 +33,7 @@ scripts/
   seed_catalogue.py       load a measured run into a fresh catalogue
 docs/design-note.pdf      three pages: design, trade-offs ("Ballast and Drift"), results
 docs/demo-script.md       narration script with per-beat timings for the demo video
-demo/factmill-demo.mp4     the demo video, 3:44, narrated; the words are in docs/demo-transcript.md
+demo/factmill-demo.mp4     the demo video, 3:33, narrated; the words are in docs/demo-transcript.md
 deliverables/
   samples.jsonl           sample output for 10 topics, kept and rejected
   evaluation.json         precision, recall, cost, latency
